@@ -1,0 +1,1004 @@
+{
+  "version": 2,
+  "outputs": {
+    ".claude/skills/command-continue-project": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-continue-project",
+      "linkTarget": "../../.agents/skills/command-continue-project"
+    },
+    ".claude/skills/command-devops": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-devops",
+      "linkTarget": "../../.agents/skills/command-devops"
+    },
+    ".claude/skills/command-generate-backlog": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-generate-backlog",
+      "linkTarget": "../../.agents/skills/command-generate-backlog"
+    },
+    ".claude/skills/command-git-push": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-git-push",
+      "linkTarget": "../../.agents/skills/command-git-push"
+    },
+    ".claude/skills/command-project-foundation": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-project-foundation",
+      "linkTarget": "../../.agents/skills/command-project-foundation"
+    },
+    ".claude/skills/command-resume": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-resume",
+      "linkTarget": "../../.agents/skills/command-resume"
+    },
+    ".claude/skills/command-skill-setup": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-skill-setup",
+      "linkTarget": "../../.agents/skills/command-skill-setup"
+    },
+    ".claude/skills/command-update": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-update",
+      "linkTarget": "../../.agents/skills/command-update"
+    },
+    ".claude/skills/intake-classifier": {
+      "kind": "symlink",
+      "source": ".agents/skills/intake-classifier",
+      "linkTarget": "../../.agents/skills/intake-classifier"
+    },
+    ".claude/skills/ponytail": {
+      "kind": "symlink",
+      "source": ".agents/skills/ponytail",
+      "linkTarget": "../../.agents/skills/ponytail"
+    },
+    ".claude/skills/skills-index": {
+      "kind": "symlink",
+      "source": ".agents/skills/skills-index",
+      "linkTarget": "../../.agents/skills/skills-index"
+    },
+    ".claude/agents/code-explorer.md": {
+      "kind": "file",
+      "source": ".agents/agents/code-explorer.md",
+      "hash": "118f250d5ffb5baa2b35a1a1dc1f4c661716ac210ed904cac479fca8447329df"
+    },
+    ".claude/agents/code-reviewer.md": {
+      "kind": "file",
+      "source": ".agents/agents/code-reviewer.md",
+      "hash": "33999fb8f09c331247e7406965d4ee97db0a43b3a863328be659a8945b238b1a"
+    },
+    ".claude/agents/slice-implementer.md": {
+      "kind": "file",
+      "source": ".agents/agents/slice-implementer.md",
+      "hash": "54ce4866ced84acc064de7d9013e691fff37e379b5a853ef08fb3a474e7db4a6"
+    },
+    ".claude/commands/command-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "49dcda28d562c3fce025a6e3a18403d6c3a7c71751c6b5a1a13d6c54da682fc2"
+    },
+    ".claude/commands/continue.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "49dcda28d562c3fce025a6e3a18403d6c3a7c71751c6b5a1a13d6c54da682fc2"
+    },
+    ".claude/commands/next.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "49dcda28d562c3fce025a6e3a18403d6c3a7c71751c6b5a1a13d6c54da682fc2"
+    },
+    ".claude/commands/auto-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "49dcda28d562c3fce025a6e3a18403d6c3a7c71751c6b5a1a13d6c54da682fc2"
+    },
+    ".claude/commands/command-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "a2a210f32a3bd988d01b5e4df5fa1d737d09b573015b8dcb2a1360fd1814e62a"
+    },
+    ".claude/commands/devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "a2a210f32a3bd988d01b5e4df5fa1d737d09b573015b8dcb2a1360fd1814e62a"
+    },
+    ".claude/commands/setup-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "a2a210f32a3bd988d01b5e4df5fa1d737d09b573015b8dcb2a1360fd1814e62a"
+    },
+    ".claude/commands/cicd.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "a2a210f32a3bd988d01b5e4df5fa1d737d09b573015b8dcb2a1360fd1814e62a"
+    },
+    ".claude/commands/command-generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "848083f4ae0b991326c8fe65cbdab52495066f8b0de6951ffe62df6c2bc2ca07"
+    },
+    ".claude/commands/generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "848083f4ae0b991326c8fe65cbdab52495066f8b0de6951ffe62df6c2bc2ca07"
+    },
+    ".claude/commands/create-roadmap.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "848083f4ae0b991326c8fe65cbdab52495066f8b0de6951ffe62df6c2bc2ca07"
+    },
+    ".claude/commands/plan-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "848083f4ae0b991326c8fe65cbdab52495066f8b0de6951ffe62df6c2bc2ca07"
+    },
+    ".claude/commands/command-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "add2eeae8c95071da59938c3adfa28e444920b73269fd8da590f4a428480c20a"
+    },
+    ".claude/commands/git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "add2eeae8c95071da59938c3adfa28e444920b73269fd8da590f4a428480c20a"
+    },
+    ".claude/commands/push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "add2eeae8c95071da59938c3adfa28e444920b73269fd8da590f4a428480c20a"
+    },
+    ".claude/commands/ship.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "add2eeae8c95071da59938c3adfa28e444920b73269fd8da590f4a428480c20a"
+    },
+    ".claude/commands/auto-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "add2eeae8c95071da59938c3adfa28e444920b73269fd8da590f4a428480c20a"
+    },
+    ".claude/commands/command-project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "e9c510fbddcf9473e79dd06de8802c7a8ef6faf238eccff4f6d6339ca9d71d55"
+    },
+    ".claude/commands/project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "e9c510fbddcf9473e79dd06de8802c7a8ef6faf238eccff4f6d6339ca9d71d55"
+    },
+    ".claude/commands/foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "e9c510fbddcf9473e79dd06de8802c7a8ef6faf238eccff4f6d6339ca9d71d55"
+    },
+    ".claude/commands/project-init.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "e9c510fbddcf9473e79dd06de8802c7a8ef6faf238eccff4f6d6339ca9d71d55"
+    },
+    ".claude/commands/command-resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "071df5e1f54c31476fa3b3118a63d0dde6b4724b1ae5c7de437b987359908293"
+    },
+    ".claude/commands/resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "071df5e1f54c31476fa3b3118a63d0dde6b4724b1ae5c7de437b987359908293"
+    },
+    ".claude/commands/continue-session.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "071df5e1f54c31476fa3b3118a63d0dde6b4724b1ae5c7de437b987359908293"
+    },
+    ".claude/commands/command-skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "b46cd6ad4058b21c5c2695664f254233be705d1d91440f95072c95d4969f6198"
+    },
+    ".claude/commands/skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "b46cd6ad4058b21c5c2695664f254233be705d1d91440f95072c95d4969f6198"
+    },
+    ".claude/commands/setup-workspace.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "b46cd6ad4058b21c5c2695664f254233be705d1d91440f95072c95d4969f6198"
+    },
+    ".claude/commands/setup-skills.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "b46cd6ad4058b21c5c2695664f254233be705d1d91440f95072c95d4969f6198"
+    },
+    ".claude/commands/setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "b46cd6ad4058b21c5c2695664f254233be705d1d91440f95072c95d4969f6198"
+    },
+    ".claude/commands/command-update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "cf9cbeb88f2ea57718a593e7ae5ba07e64e664d5e934f7aa8ad756e95b5a06ef"
+    },
+    ".claude/commands/update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "cf9cbeb88f2ea57718a593e7ae5ba07e64e664d5e934f7aa8ad756e95b5a06ef"
+    },
+    ".claude/commands/upgrade.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "cf9cbeb88f2ea57718a593e7ae5ba07e64e664d5e934f7aa8ad756e95b5a06ef"
+    },
+    ".claude/commands/intake-classifier.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "d84c65fa8783f2cc5603b852e26e09463cede39a0a286484bb9db5c41cc16989"
+    },
+    ".claude/commands/full.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "d84c65fa8783f2cc5603b852e26e09463cede39a0a286484bb9db5c41cc16989"
+    },
+    ".cursor/rules/00-uaw.mdc": {
+      "kind": "file",
+      "source": "AGENTS.md",
+      "hash": "d37988ccdd6ebe43a0b1afe7bffce0267cb5bd5e619d10796611e1078f9c79d2"
+    },
+    ".cursor/commands/command-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "fc3bdf6dde117004d06680be992c3bff646c3f2a79872492e65b268c0898b3d3"
+    },
+    ".cursor/commands/continue.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "fc3bdf6dde117004d06680be992c3bff646c3f2a79872492e65b268c0898b3d3"
+    },
+    ".cursor/commands/next.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "fc3bdf6dde117004d06680be992c3bff646c3f2a79872492e65b268c0898b3d3"
+    },
+    ".cursor/commands/auto-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "fc3bdf6dde117004d06680be992c3bff646c3f2a79872492e65b268c0898b3d3"
+    },
+    ".cursor/commands/command-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "463174345e88cca8743a4ed34fdda7cc7f89a3a619d1a69d9fe7a0cf097a8963"
+    },
+    ".cursor/commands/devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "463174345e88cca8743a4ed34fdda7cc7f89a3a619d1a69d9fe7a0cf097a8963"
+    },
+    ".cursor/commands/setup-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "463174345e88cca8743a4ed34fdda7cc7f89a3a619d1a69d9fe7a0cf097a8963"
+    },
+    ".cursor/commands/cicd.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "463174345e88cca8743a4ed34fdda7cc7f89a3a619d1a69d9fe7a0cf097a8963"
+    },
+    ".cursor/commands/command-generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f1707fea663cf6e464afb459e90f4a5914fb3b771014bab7ff4b2cb2e1482dc6"
+    },
+    ".cursor/commands/generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f1707fea663cf6e464afb459e90f4a5914fb3b771014bab7ff4b2cb2e1482dc6"
+    },
+    ".cursor/commands/create-roadmap.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f1707fea663cf6e464afb459e90f4a5914fb3b771014bab7ff4b2cb2e1482dc6"
+    },
+    ".cursor/commands/plan-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f1707fea663cf6e464afb459e90f4a5914fb3b771014bab7ff4b2cb2e1482dc6"
+    },
+    ".cursor/commands/command-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "7f8777c58829c571b335274c1f6c0663d507903f810869bbc60bd0420a02e1e9"
+    },
+    ".cursor/commands/git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "7f8777c58829c571b335274c1f6c0663d507903f810869bbc60bd0420a02e1e9"
+    },
+    ".cursor/commands/push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "7f8777c58829c571b335274c1f6c0663d507903f810869bbc60bd0420a02e1e9"
+    },
+    ".cursor/commands/ship.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "7f8777c58829c571b335274c1f6c0663d507903f810869bbc60bd0420a02e1e9"
+    },
+    ".cursor/commands/auto-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "7f8777c58829c571b335274c1f6c0663d507903f810869bbc60bd0420a02e1e9"
+    },
+    ".cursor/commands/command-project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "39fa5051c3ac08044c77262262f1823613dc7de32d19cda0aef6be31115b5d03"
+    },
+    ".cursor/commands/project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "39fa5051c3ac08044c77262262f1823613dc7de32d19cda0aef6be31115b5d03"
+    },
+    ".cursor/commands/foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "39fa5051c3ac08044c77262262f1823613dc7de32d19cda0aef6be31115b5d03"
+    },
+    ".cursor/commands/project-init.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "39fa5051c3ac08044c77262262f1823613dc7de32d19cda0aef6be31115b5d03"
+    },
+    ".cursor/commands/command-resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "9a2a2fac8c1afd14fa63e1a18fb608293aae9fba01e28aeae99af5116f5141bb"
+    },
+    ".cursor/commands/resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "9a2a2fac8c1afd14fa63e1a18fb608293aae9fba01e28aeae99af5116f5141bb"
+    },
+    ".cursor/commands/continue-session.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "9a2a2fac8c1afd14fa63e1a18fb608293aae9fba01e28aeae99af5116f5141bb"
+    },
+    ".cursor/commands/command-skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "088dbf2235b78d46b22066591d57bf84b066be2fb81df5c5ee883bfb75edc508"
+    },
+    ".cursor/commands/skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "088dbf2235b78d46b22066591d57bf84b066be2fb81df5c5ee883bfb75edc508"
+    },
+    ".cursor/commands/setup-workspace.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "088dbf2235b78d46b22066591d57bf84b066be2fb81df5c5ee883bfb75edc508"
+    },
+    ".cursor/commands/setup-skills.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "088dbf2235b78d46b22066591d57bf84b066be2fb81df5c5ee883bfb75edc508"
+    },
+    ".cursor/commands/setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "088dbf2235b78d46b22066591d57bf84b066be2fb81df5c5ee883bfb75edc508"
+    },
+    ".cursor/commands/command-update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "1f443e528707b3be7c46abf968084def88049e03cb725b68605485792f7c7b8c"
+    },
+    ".cursor/commands/update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "1f443e528707b3be7c46abf968084def88049e03cb725b68605485792f7c7b8c"
+    },
+    ".cursor/commands/upgrade.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "1f443e528707b3be7c46abf968084def88049e03cb725b68605485792f7c7b8c"
+    },
+    ".cursor/commands/intake-classifier.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "1f537c0ca202501bede572ae1edecd054d2a3d8139ad4d7b08ac3b9d8ca11b95"
+    },
+    ".cursor/commands/full.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "1f537c0ca202501bede572ae1edecd054d2a3d8139ad4d7b08ac3b9d8ca11b95"
+    },
+    ".windsurf/rules/uaw.md": {
+      "kind": "file",
+      "source": "AGENTS.md",
+      "hash": "01ccaf5ed0428092c917440e2bef42ca5cc35547c2e524b267f8ed7928156937"
+    },
+    ".windsurf/workflows/command-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "e0e2eeafa25d5f86d92a3eb8cab8ef53d79ad6adc6efbc58c9aa4e4704130401"
+    },
+    ".windsurf/workflows/continue.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "e0e2eeafa25d5f86d92a3eb8cab8ef53d79ad6adc6efbc58c9aa4e4704130401"
+    },
+    ".windsurf/workflows/next.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "e0e2eeafa25d5f86d92a3eb8cab8ef53d79ad6adc6efbc58c9aa4e4704130401"
+    },
+    ".windsurf/workflows/auto-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "e0e2eeafa25d5f86d92a3eb8cab8ef53d79ad6adc6efbc58c9aa4e4704130401"
+    },
+    ".windsurf/workflows/command-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "13b54ea8af1ed8cbb18ded392ab1ccca7701816275c6ecbd7c53fab7ab99c50b"
+    },
+    ".windsurf/workflows/devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "13b54ea8af1ed8cbb18ded392ab1ccca7701816275c6ecbd7c53fab7ab99c50b"
+    },
+    ".windsurf/workflows/setup-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "13b54ea8af1ed8cbb18ded392ab1ccca7701816275c6ecbd7c53fab7ab99c50b"
+    },
+    ".windsurf/workflows/cicd.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "13b54ea8af1ed8cbb18ded392ab1ccca7701816275c6ecbd7c53fab7ab99c50b"
+    },
+    ".windsurf/workflows/command-generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f785adea9f3c5497148eef0c02b996a24efafe7745218509b911dba50e8de1c3"
+    },
+    ".windsurf/workflows/generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f785adea9f3c5497148eef0c02b996a24efafe7745218509b911dba50e8de1c3"
+    },
+    ".windsurf/workflows/create-roadmap.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f785adea9f3c5497148eef0c02b996a24efafe7745218509b911dba50e8de1c3"
+    },
+    ".windsurf/workflows/plan-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "f785adea9f3c5497148eef0c02b996a24efafe7745218509b911dba50e8de1c3"
+    },
+    ".windsurf/workflows/command-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "79eafbfd8e32e0609bfe4afb705d13499a4fa92ddeae8dbb272dccf826d229a7"
+    },
+    ".windsurf/workflows/git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "79eafbfd8e32e0609bfe4afb705d13499a4fa92ddeae8dbb272dccf826d229a7"
+    },
+    ".windsurf/workflows/push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "79eafbfd8e32e0609bfe4afb705d13499a4fa92ddeae8dbb272dccf826d229a7"
+    },
+    ".windsurf/workflows/ship.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "79eafbfd8e32e0609bfe4afb705d13499a4fa92ddeae8dbb272dccf826d229a7"
+    },
+    ".windsurf/workflows/auto-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "79eafbfd8e32e0609bfe4afb705d13499a4fa92ddeae8dbb272dccf826d229a7"
+    },
+    ".windsurf/workflows/command-project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cfe64c1b9564ae4e2af453b48c572d8d31dc683d70f808458d0587cf5ecd58c6"
+    },
+    ".windsurf/workflows/project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cfe64c1b9564ae4e2af453b48c572d8d31dc683d70f808458d0587cf5ecd58c6"
+    },
+    ".windsurf/workflows/foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cfe64c1b9564ae4e2af453b48c572d8d31dc683d70f808458d0587cf5ecd58c6"
+    },
+    ".windsurf/workflows/project-init.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cfe64c1b9564ae4e2af453b48c572d8d31dc683d70f808458d0587cf5ecd58c6"
+    },
+    ".windsurf/workflows/command-resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "ceb82c48a2bba3c72eb01636a4389bc4b4b790f23bf0cabab7e4744071414f4a"
+    },
+    ".windsurf/workflows/resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "ceb82c48a2bba3c72eb01636a4389bc4b4b790f23bf0cabab7e4744071414f4a"
+    },
+    ".windsurf/workflows/continue-session.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "ceb82c48a2bba3c72eb01636a4389bc4b4b790f23bf0cabab7e4744071414f4a"
+    },
+    ".windsurf/workflows/command-skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "3a8884686bfdf23eee121244554201b12fb91c7377e2c0c0408a209c61bc24c3"
+    },
+    ".windsurf/workflows/skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "3a8884686bfdf23eee121244554201b12fb91c7377e2c0c0408a209c61bc24c3"
+    },
+    ".windsurf/workflows/setup-workspace.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "3a8884686bfdf23eee121244554201b12fb91c7377e2c0c0408a209c61bc24c3"
+    },
+    ".windsurf/workflows/setup-skills.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "3a8884686bfdf23eee121244554201b12fb91c7377e2c0c0408a209c61bc24c3"
+    },
+    ".windsurf/workflows/setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "3a8884686bfdf23eee121244554201b12fb91c7377e2c0c0408a209c61bc24c3"
+    },
+    ".windsurf/workflows/command-update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "ac1096bfb2b889e0c9f1b055a83e4785443da888144023f5468d09d7091e55b5"
+    },
+    ".windsurf/workflows/update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "ac1096bfb2b889e0c9f1b055a83e4785443da888144023f5468d09d7091e55b5"
+    },
+    ".windsurf/workflows/upgrade.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "ac1096bfb2b889e0c9f1b055a83e4785443da888144023f5468d09d7091e55b5"
+    },
+    ".windsurf/workflows/intake-classifier.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "69f097d669fdbb6b2e7590be577075b877d8c75c9ce524a643f229a17f036bc0"
+    },
+    ".windsurf/workflows/full.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "69f097d669fdbb6b2e7590be577075b877d8c75c9ce524a643f229a17f036bc0"
+    },
+    ".github/prompts/command-continue-project.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "d9104e85de90dbab60f64ea4d815fe8d5107442476cae8eeed840cdab382db5b"
+    },
+    ".github/prompts/continue.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "d9104e85de90dbab60f64ea4d815fe8d5107442476cae8eeed840cdab382db5b"
+    },
+    ".github/prompts/next.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "d9104e85de90dbab60f64ea4d815fe8d5107442476cae8eeed840cdab382db5b"
+    },
+    ".github/prompts/auto-continue-project.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "d9104e85de90dbab60f64ea4d815fe8d5107442476cae8eeed840cdab382db5b"
+    },
+    ".github/prompts/command-devops.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bfb2de3ca6f53b6a883f73840fbe62a86fb2e9447969f1d9ebf9b2d60d479a74"
+    },
+    ".github/prompts/devops.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bfb2de3ca6f53b6a883f73840fbe62a86fb2e9447969f1d9ebf9b2d60d479a74"
+    },
+    ".github/prompts/setup-devops.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bfb2de3ca6f53b6a883f73840fbe62a86fb2e9447969f1d9ebf9b2d60d479a74"
+    },
+    ".github/prompts/cicd.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bfb2de3ca6f53b6a883f73840fbe62a86fb2e9447969f1d9ebf9b2d60d479a74"
+    },
+    ".github/prompts/command-generate-backlog.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "cc5976e952a0793dbe683120a6110e602b3ca98c494c7b3fbf601d8969d598e0"
+    },
+    ".github/prompts/generate-backlog.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "cc5976e952a0793dbe683120a6110e602b3ca98c494c7b3fbf601d8969d598e0"
+    },
+    ".github/prompts/create-roadmap.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "cc5976e952a0793dbe683120a6110e602b3ca98c494c7b3fbf601d8969d598e0"
+    },
+    ".github/prompts/plan-backlog.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "cc5976e952a0793dbe683120a6110e602b3ca98c494c7b3fbf601d8969d598e0"
+    },
+    ".github/prompts/command-git-push.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "168a12850fee3d2639028df04a0aa1d45926b88733d63c4b7211a3be1268a499"
+    },
+    ".github/prompts/git-push.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "168a12850fee3d2639028df04a0aa1d45926b88733d63c4b7211a3be1268a499"
+    },
+    ".github/prompts/push.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "168a12850fee3d2639028df04a0aa1d45926b88733d63c4b7211a3be1268a499"
+    },
+    ".github/prompts/ship.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "168a12850fee3d2639028df04a0aa1d45926b88733d63c4b7211a3be1268a499"
+    },
+    ".github/prompts/auto-git-push.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "168a12850fee3d2639028df04a0aa1d45926b88733d63c4b7211a3be1268a499"
+    },
+    ".github/prompts/command-project-foundation.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "584cd56feba21fcf00bda340446bd0a2e846c949a30809d3416aea1bbd0e7e67"
+    },
+    ".github/prompts/project-foundation.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "584cd56feba21fcf00bda340446bd0a2e846c949a30809d3416aea1bbd0e7e67"
+    },
+    ".github/prompts/foundation.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "584cd56feba21fcf00bda340446bd0a2e846c949a30809d3416aea1bbd0e7e67"
+    },
+    ".github/prompts/project-init.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "584cd56feba21fcf00bda340446bd0a2e846c949a30809d3416aea1bbd0e7e67"
+    },
+    ".github/prompts/command-resume.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "4960bda64d05b8cdf45f7ed00485bd7ae61e7058aedbf9cd5dd7c9fc03214eab"
+    },
+    ".github/prompts/resume.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "4960bda64d05b8cdf45f7ed00485bd7ae61e7058aedbf9cd5dd7c9fc03214eab"
+    },
+    ".github/prompts/continue-session.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "4960bda64d05b8cdf45f7ed00485bd7ae61e7058aedbf9cd5dd7c9fc03214eab"
+    },
+    ".github/prompts/command-skill-setup.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "13b087c1829d2dc68d3b2127e1e2d5b8ce20da6aa1f32277bb6424b179ce5567"
+    },
+    ".github/prompts/skill-setup.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "13b087c1829d2dc68d3b2127e1e2d5b8ce20da6aa1f32277bb6424b179ce5567"
+    },
+    ".github/prompts/setup-workspace.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "13b087c1829d2dc68d3b2127e1e2d5b8ce20da6aa1f32277bb6424b179ce5567"
+    },
+    ".github/prompts/setup-skills.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "13b087c1829d2dc68d3b2127e1e2d5b8ce20da6aa1f32277bb6424b179ce5567"
+    },
+    ".github/prompts/setup.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "13b087c1829d2dc68d3b2127e1e2d5b8ce20da6aa1f32277bb6424b179ce5567"
+    },
+    ".github/prompts/command-update.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "9c1306f6ed7a24af0046cc4bce107e9932c1e80ec7e00e87c8d2774a79247a79"
+    },
+    ".github/prompts/update.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "9c1306f6ed7a24af0046cc4bce107e9932c1e80ec7e00e87c8d2774a79247a79"
+    },
+    ".github/prompts/upgrade.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "9c1306f6ed7a24af0046cc4bce107e9932c1e80ec7e00e87c8d2774a79247a79"
+    },
+    ".github/prompts/intake-classifier.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "1a99741b12802faf90c75d20fa4a5da2d6e5a9f3a6639a1529ddfa91cc1c4ffb"
+    },
+    ".github/prompts/full.prompt.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "1a99741b12802faf90c75d20fa4a5da2d6e5a9f3a6639a1529ddfa91cc1c4ffb"
+    },
+    ".gemini/commands/command-continue-project.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "240aa1ebe85843df2771562e95eab158c47b3b9354df6ab3847d4e98cfd310e0"
+    },
+    ".gemini/commands/continue.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "240aa1ebe85843df2771562e95eab158c47b3b9354df6ab3847d4e98cfd310e0"
+    },
+    ".gemini/commands/next.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "240aa1ebe85843df2771562e95eab158c47b3b9354df6ab3847d4e98cfd310e0"
+    },
+    ".gemini/commands/auto-continue-project.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "240aa1ebe85843df2771562e95eab158c47b3b9354df6ab3847d4e98cfd310e0"
+    },
+    ".gemini/commands/command-devops.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bc3809feb0ce4fdd2518eef21e0a1c89aea7aa0850c4a83c89fb4daed53e8508"
+    },
+    ".gemini/commands/devops.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bc3809feb0ce4fdd2518eef21e0a1c89aea7aa0850c4a83c89fb4daed53e8508"
+    },
+    ".gemini/commands/setup-devops.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bc3809feb0ce4fdd2518eef21e0a1c89aea7aa0850c4a83c89fb4daed53e8508"
+    },
+    ".gemini/commands/cicd.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "bc3809feb0ce4fdd2518eef21e0a1c89aea7aa0850c4a83c89fb4daed53e8508"
+    },
+    ".gemini/commands/command-generate-backlog.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "a6eada9a58e519f27641a77c4acc48d8858ada8defd12041ce182da582855cb3"
+    },
+    ".gemini/commands/generate-backlog.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "a6eada9a58e519f27641a77c4acc48d8858ada8defd12041ce182da582855cb3"
+    },
+    ".gemini/commands/create-roadmap.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "a6eada9a58e519f27641a77c4acc48d8858ada8defd12041ce182da582855cb3"
+    },
+    ".gemini/commands/plan-backlog.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "a6eada9a58e519f27641a77c4acc48d8858ada8defd12041ce182da582855cb3"
+    },
+    ".gemini/commands/command-git-push.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "be115adc399b2b45e5799eac0409eb6685c035f5e4ec5b49c25b1eb00a3a6151"
+    },
+    ".gemini/commands/git-push.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "be115adc399b2b45e5799eac0409eb6685c035f5e4ec5b49c25b1eb00a3a6151"
+    },
+    ".gemini/commands/push.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "be115adc399b2b45e5799eac0409eb6685c035f5e4ec5b49c25b1eb00a3a6151"
+    },
+    ".gemini/commands/ship.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "be115adc399b2b45e5799eac0409eb6685c035f5e4ec5b49c25b1eb00a3a6151"
+    },
+    ".gemini/commands/auto-git-push.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "be115adc399b2b45e5799eac0409eb6685c035f5e4ec5b49c25b1eb00a3a6151"
+    },
+    ".gemini/commands/command-project-foundation.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "1f2a44f003e1180d4ee1f6761e88eb98f36b4bde68db74e66f7915e51be24e00"
+    },
+    ".gemini/commands/project-foundation.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "1f2a44f003e1180d4ee1f6761e88eb98f36b4bde68db74e66f7915e51be24e00"
+    },
+    ".gemini/commands/foundation.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "1f2a44f003e1180d4ee1f6761e88eb98f36b4bde68db74e66f7915e51be24e00"
+    },
+    ".gemini/commands/project-init.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "1f2a44f003e1180d4ee1f6761e88eb98f36b4bde68db74e66f7915e51be24e00"
+    },
+    ".gemini/commands/command-resume.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "b798964aec8010f5ac885898098c4ee6af5bc7ab2c1ca38e26e7db59d6075ebe"
+    },
+    ".gemini/commands/resume.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "b798964aec8010f5ac885898098c4ee6af5bc7ab2c1ca38e26e7db59d6075ebe"
+    },
+    ".gemini/commands/continue-session.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "b798964aec8010f5ac885898098c4ee6af5bc7ab2c1ca38e26e7db59d6075ebe"
+    },
+    ".gemini/commands/command-skill-setup.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "1565ba71cec67af7aa29d453330dec68c6018441d7b5bcfa13ad0e12f4bfde66"
+    },
+    ".gemini/commands/skill-setup.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "1565ba71cec67af7aa29d453330dec68c6018441d7b5bcfa13ad0e12f4bfde66"
+    },
+    ".gemini/commands/setup-workspace.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "1565ba71cec67af7aa29d453330dec68c6018441d7b5bcfa13ad0e12f4bfde66"
+    },
+    ".gemini/commands/setup-skills.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "1565ba71cec67af7aa29d453330dec68c6018441d7b5bcfa13ad0e12f4bfde66"
+    },
+    ".gemini/commands/setup.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "1565ba71cec67af7aa29d453330dec68c6018441d7b5bcfa13ad0e12f4bfde66"
+    },
+    ".gemini/commands/command-update.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "156835cba587ff25ab9a9f41710e504055744b296cbdc3356baa08fb3e927768"
+    },
+    ".gemini/commands/update.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "156835cba587ff25ab9a9f41710e504055744b296cbdc3356baa08fb3e927768"
+    },
+    ".gemini/commands/upgrade.toml": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "156835cba587ff25ab9a9f41710e504055744b296cbdc3356baa08fb3e927768"
+    },
+    ".gemini/commands/intake-classifier.toml": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "e62bc33496e8224f9cb9800fd97275b04596d80f5a5955d54ebe741daeb2fd40"
+    },
+    ".gemini/commands/full.toml": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "e62bc33496e8224f9cb9800fd97275b04596d80f5a5955d54ebe741daeb2fd40"
+    },
+    ".workbuddy-ai/skills/command-continue-project": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-continue-project",
+      "linkTarget": "../../.agents/skills/command-continue-project"
+    },
+    ".workbuddy-ai/skills/command-devops": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-devops",
+      "linkTarget": "../../.agents/skills/command-devops"
+    },
+    ".workbuddy-ai/skills/command-generate-backlog": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-generate-backlog",
+      "linkTarget": "../../.agents/skills/command-generate-backlog"
+    },
+    ".workbuddy-ai/skills/command-git-push": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-git-push",
+      "linkTarget": "../../.agents/skills/command-git-push"
+    },
+    ".workbuddy-ai/skills/command-project-foundation": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-project-foundation",
+      "linkTarget": "../../.agents/skills/command-project-foundation"
+    },
+    ".workbuddy-ai/skills/command-resume": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-resume",
+      "linkTarget": "../../.agents/skills/command-resume"
+    },
+    ".workbuddy-ai/skills/command-skill-setup": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-skill-setup",
+      "linkTarget": "../../.agents/skills/command-skill-setup"
+    },
+    ".workbuddy-ai/skills/command-update": {
+      "kind": "symlink",
+      "source": ".agents/skills/command-update",
+      "linkTarget": "../../.agents/skills/command-update"
+    },
+    ".workbuddy-ai/skills/intake-classifier": {
+      "kind": "symlink",
+      "source": ".agents/skills/intake-classifier",
+      "linkTarget": "../../.agents/skills/intake-classifier"
+    },
+    ".workbuddy-ai/skills/ponytail": {
+      "kind": "symlink",
+      "source": ".agents/skills/ponytail",
+      "linkTarget": "../../.agents/skills/ponytail"
+    },
+    ".workbuddy-ai/skills/skills-index": {
+      "kind": "symlink",
+      "source": ".agents/skills/skills-index",
+      "linkTarget": "../../.agents/skills/skills-index"
+    },
+    ".workbuddy-ai/harness-note.md": {
+      "kind": "file",
+      "source": "AGENTS.md",
+      "hash": "118bf1a1b5f7ce317f3ca4dec6ccbceb755c8b2a0295392cd30242e166738c55"
+    }
+  },
+  "mode": "link",
+  "harnesses": [
+    "claude",
+    "cursor",
+    "windsurf",
+    "copilot",
+    "gemini",
+    "workbuddy"
+  ]
+}

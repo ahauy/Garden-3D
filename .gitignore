@@ -1,0 +1,12 @@
+# --- Universal Agents Workflow (Team Mode: Temp Logs Only) ---
+.agents/scripts/hooks/*.log
+.specify/metrics/active.json
+
+# --- Node / TypeScript / Monorepo ---
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

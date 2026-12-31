@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "outputs": {
+    ".agents/SKILLS.md": {
+      "kind": "file",
+      "source": ".agents/SKILLS.md",
+      "hash": "2080e2b94727dd7f9395278426248fc0bbfd7a4cc6688c3f6837d11ac799c08e"
+    }
+  }
+}

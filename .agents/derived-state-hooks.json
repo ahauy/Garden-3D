@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "outputs": {},
+  "groups": {
+    "[\"SessionStart\",\"startup|resume\"]": {
+      "hash": "9711e40d86bf95d3103a5a48c7bf3692fa13481e76c2563f7521627ea2ab4e0e"
+    },
+    "[\"PreToolUse\",\"Bash\"]": {
+      "hash": "7c07ef5677886b6013317f56fb79f319d797fb42a6cf95f5913d6de1f2dfe6f0"
+    },
+    "[\"PreToolUse\",\"Write|Edit|MultiEdit|NotebookEdit\"]": {
+      "hash": "c60137f762b6656ab7b7400e9b26e8bf8fcabca9542546982d24a1a29a2e44e7"
+    },
+    "[\"PostToolUse\",\"Write|Edit|MultiEdit|NotebookEdit\"]": {
+      "hash": "4d6cd5b5bf2f861285ba1e1d68acb199941473e84a80940916c92ec45e275530"
+    },
+    "[\"PostToolUse\",\"Write|Edit|MultiEdit|NotebookEdit|Bash\"]": {
+      "hash": "f456e90dfc866407f70c2705570854f09c56b7520519a7b0dd3130282e2835b1"
+    },
+    "[\"Stop\",\"\"]": {
+      "hash": "22edcdc345118d79ed54c55aa2a783449c52d93f32c82b3cd4d31609401dd1da"
+    }
+  }
+}
