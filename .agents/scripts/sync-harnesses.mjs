@@ -16,9 +16,11 @@
  *
  * Options:
  *   --target <dir>        project to write into (default: cwd)
- *   --harnesses <list>    comma list: claude,cursor,windsurf,copilot,gemini,workbuddy
+ *   --harnesses <list>    comma list: claude,cursor,windsurf,copilot,gemini,workbuddy,opencode
  *                         (default: all). "antigravity" needs no files — it reads
- *                         AGENTS.md and .agents/ natively.
+ *                         AGENTS.md and .agents/ natively. "opencode" reads
+ *                         AGENTS.md and .agents/skills natively; only permissions,
+ *                         commands and agents are generated under .opencode/.
  *   --mode <link|copy>    how skills are exposed (default: link, falls back to copy)
  *   --dry-run             print planned actions, write nothing
  *   --clean               remove everything previously generated (uses manifest)
@@ -62,7 +64,7 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-const ALL = ["claude", "cursor", "windsurf", "copilot", "gemini", "workbuddy"];
+const ALL = ["claude", "cursor", "windsurf", "copilot", "gemini", "workbuddy", "opencode"];
 let selected = opt.harnesses ?? ALL;
 const log = (...m) => (opt.quiet ? null : console.log(...m));
 const warn = (...m) => console.warn(...m);
@@ -72,9 +74,10 @@ const skipped = [];
 
 let state;
 const pending = [];
-const allowed = rel => /^(CLAUDE\.md|GEMINI\.md|\.github\/copilot-instructions\.md|\.workbuddy-ai\/harness-note\.md)$/.test(rel)
+const allowed = rel => /^(CLAUDE\.md|GEMINI\.md|\.opencode\/opencode\.json|\.github\/copilot-instructions\.md|\.workbuddy-ai\/harness-note\.md)$/.test(rel)
   || [".claude/skills/", ".claude/agents/", ".claude/commands/", ".cursor/rules/", ".cursor/commands/",
-    ".windsurf/rules/", ".windsurf/workflows/", ".github/prompts/", ".gemini/commands/", ".workbuddy-ai/skills/"].some(prefix => rel.startsWith(prefix));
+    ".windsurf/rules/", ".windsurf/workflows/", ".github/prompts/", ".gemini/commands/", ".workbuddy-ai/skills/",
+    ".opencode/commands/", ".opencode/agents/"].some(prefix => rel.startsWith(prefix));
 function abs(rel) { return ownership.resolve(opt.target, rel, false); }
 function writeGenerated(rel, content, source = "AGENTS.md") {
   if (!allowed(rel)) throw new Error(`Invalid adapter path: ${rel}`);
@@ -273,6 +276,40 @@ model it applies to; never restate the pipeline.
     );
   },
 
+  opencode() {
+    // OpenCode reads AGENTS.md and .agents/skills/ natively and has no hook
+    // runtime, so the adapter emits the permission guardrails from
+    // docs/harness-compatibility.md plus slash commands and subagents.
+    writeGenerated(
+      ".opencode/opencode.json",
+      JSON.stringify(
+        {
+          $schema: "https://opencode.ai/config.json",
+          permissions: [
+            { action: "shell", resource: "git commit *", effect: "ask" },
+            { action: "shell", resource: "git commit *--no-verify*", effect: "deny" },
+            { action: "shell", resource: "git push *", effect: "ask" },
+            { action: "shell", resource: "git push *--force*", effect: "deny" },
+            { action: "shell", resource: "git push -f *", effect: "deny" },
+            { action: "shell", resource: "npm install *", effect: "ask" },
+            { action: "shell", resource: "pnpm add *", effect: "ask" },
+            { action: "shell", resource: "yarn add *", effect: "ask" },
+            { action: "edit", resource: "*.pem", effect: "deny" },
+            { action: "edit", resource: "*.key", effect: "deny" },
+            { action: "edit", resource: ".git/*", effect: "deny" },
+            { action: "edit", resource: "*.env", effect: "ask" },
+            { action: "edit", resource: "*.env.*", effect: "ask" },
+            { action: "edit", resource: "*.env.example", effect: "allow" },
+          ],
+        },
+        null,
+        2,
+      ) + "\n",
+    );
+    fanOutCommands("opencode");
+    convertOpenCodeAgents();
+  },
+
   workbuddy() {
     // WorkBuddy reads AGENTS.md as project guidance and scans a skills dir.
     fanOutSkills(".workbuddy-ai/skills");
@@ -354,6 +391,7 @@ function fanOutSkills(destDir) {
 // ---------------------------------------------------------------------------
 
 const COMMAND_SURFACES = {
+  opencode: { dir: ".opencode/commands", suffix: ".md", kind: "md-quoted", args: "$ARGUMENTS" },
   claude: { dir: ".claude/commands", suffix: ".md", kind: "md", args: "$ARGUMENTS" },
   cursor: { dir: ".cursor/commands", suffix: ".md", kind: "md", args: "" },
   windsurf: { dir: ".windsurf/workflows", suffix: ".md", kind: "workflow", args: "" },
@@ -457,6 +495,16 @@ ${pointer}
 ${argLine}
 `;
   }
+  if (kind === "md-quoted") {
+    return `---
+description: ${JSON.stringify(c.description)}
+---
+${MARKER}
+
+${pointer}
+${argLine}
+`;
+  }
   return `---
 description: ${c.description}
 ---
@@ -549,6 +597,40 @@ function convertAgents(destDir, harnessId) {
   else if (files.length) log(`  models: all inherit (no profiles.json entry for ${harnessId})`);
 }
 
+/** Convert .agents/agents/*.md into OpenCode subagent files (V2 frontmatter). */
+function convertOpenCodeAgents() {
+  const destDir = ".opencode/agents";
+  const srcDir = abs(".agents/agents");
+  if (!fs.existsSync(srcDir)) return;
+  const files = fs.readdirSync(srcDir).filter((f) => f.endsWith(".md"));
+  log(`  agents → ${destDir} (${files.length})`);
+  for (const file of files) {
+    const raw = fs.readFileSync(ownership.resolve(opt.target, `.agents/agents/${file}`), "utf8");
+    const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+    if (!m) {
+      skipped.push(`${destDir}/${file} (no frontmatter)`);
+      continue;
+    }
+    const fm = m[1];
+    const body = raw.slice(m[0].length);
+    const name = (fm.match(/^name:\s*(.+)$/m) || [, path.basename(file, ".md")])[1].trim();
+    const desc = (fm.match(/^description:\s*(.+)$/m) || [, `Subagent ${name}`])[1]
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    const tools = (fm.match(/^tools:\s*(.+)$/m) || [, ""])[1].trim();
+    // Read-only personas (no Write/Edit in their tool list) get edit denied;
+    // other rules stay inherited from the global OpenCode permissions.
+    const readOnly = Boolean(tools) && !/\b(Write|Edit|MultiEdit)\b/.test(tools);
+    const lines = ["---", `name: ${name}`, `description: ${JSON.stringify(desc)}`, "mode: subagent"];
+    if (readOnly) {
+      lines.push("permissions:", "  - action: edit", '    resource: "*"', "    effect: deny");
+    }
+    lines.push("---", "");
+    lines.push(MARKER, "");
+    writeGenerated(path.posix.join(destDir, file), lines.join("\n") + body, `.agents/agents/${file}`);
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Clean
 // ---------------------------------------------------------------------------
@@ -582,6 +664,7 @@ function validateOutputParents() {
     copilot: [".github/prompts"],
     gemini: [".gemini/commands"],
     workbuddy: [".workbuddy-ai/skills"],
+    opencode: [".opencode/commands", ".opencode/agents"],
   };
   for (const harness of selected) {
     for (const rel of surfaces[harness]) {
