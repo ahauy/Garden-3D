@@ -60,7 +60,7 @@ US-SIM-01 + [ASM-BACKLOG-01] -> US-SIM-03 [!]
 - [x] **L1** — `00-platform-layers/L1-data-core.md` (`depends_on: none`)
 - [x] **L2** — `00-platform-layers/L2-backend-core.md` (`depends_on: L1`)
 - [x] **L3** — `00-platform-layers/L3-frontend-shell.md` (`depends_on: L2`)
-- [ ] **L4** — `00-platform-layers/L4-infra-and-quality.md` (`depends_on: L1, L2, L3`)
+- [x] **L4** — `00-platform-layers/L4-infra-and-quality.md` (`depends_on: L1, L2, L3`)
 
 ### Feature Stories (`epics/EPIC-*/`)
 
