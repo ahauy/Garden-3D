@@ -10,10 +10,13 @@
   "scripts": {
     "lint": "eslint packages apps",
     "typecheck": "pnpm -r typecheck",
+    "i18n:check": "pnpm --filter @greenspace/web i18n:check",
+    "build:web": "pnpm --filter @greenspace/web build",
     "test:unit": "vitest run --config vitest.config.ts packages/sim-engine/test apps/api/test/unit",
+    "test:web": "pnpm --filter @greenspace/web test",
     "test:contract": "vitest run --config vitest.config.ts packages/contracts/test",
     "test:integration": "vitest run --config vitest.config.ts apps/api/test/integration",
-    "test": "pnpm test:unit && pnpm test:contract && pnpm test:integration"
+    "test": "pnpm test:unit && pnpm test:web && pnpm test:contract && pnpm test:integration"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",

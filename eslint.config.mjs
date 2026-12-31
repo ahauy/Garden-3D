@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/drizzle/**'],
+    ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/drizzle/**', '**/.next/**', '**/next-env.d.ts'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -40,6 +40,36 @@ export default tseslint.config(
         'error',
         {
           patterns: ['@greenspace/api', '@greenspace/web', 'drizzle-orm', 'drizzle-orm/*', 'fastify', 'pg'],
+        },
+      ],
+    },
+  },
+  {
+    files: ['**/*.mjs'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['apps/web/**/*.{ts,tsx,mjs}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            '@greenspace/api',
+            '@greenspace/api/*',
+            '**/apps/api/**',
+            'fastify',
+            'fastify/*',
+            'drizzle-orm',
+            'drizzle-orm/*',
+            'pg',
+            'pg/*',
+          ],
         },
       ],
     },
