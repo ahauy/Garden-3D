@@ -1,0 +1,10 @@
+# Traceability Matrix — L4 Infra & Quality (`l4-infra-and-quality`)
+
+| Foundation / Source | Business Rule | Requirement | Story / Task | Acceptance Criteria | Planned Test / Check |
+| --- | --- | --- | --- | --- | --- |
+| `05-quality-and-gate0.md` §1, `03-architecture-and-contracts.md` §2 | `BR-L4-001` | `REQ-L4-001`, `REQ-L4-002` | `US-L4-001` / `L4-T01` | PG16 compose + restricted role; workspace runners + isolated integration DB | `docker compose config`, `vitest.workspace` config test, `pnpm test:integration` |
+| `05-quality-and-gate0.md` §1, `03-architecture-and-contracts.md` §2, `ADR-002` | `BR-L4-002` | `REQ-L4-002`, `REQ-L4-003` | `US-L4-001` / `L4-T01` | `sim-engine` imports + `Math.random` rejected by ESLint; root commands pass | `packages/sim-engine/test/boundary-lint.unit.test.ts`, `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm test:contract` |
+| `05-quality-and-gate0.md` §1 Test Data & Privacy | `BR-L4-003` | `REQ-L4-004`, `REQ-L4-005` | `US-L4-001` / `L4-T01` | Deterministic `.test`-only, bilingual, basis-point-safe fixtures consumed by integration tests | `packages/contracts/test/test-fixtures.contract.test.ts`, `apps/api/test/integration/*.integration.test.ts` |
+| `05-quality-and-gate0.md` §1, `04-ux-and-screens.md` §4 | `BR-L4-004` | `REQ-L4-006` | `US-L4-002` / `L4-T02` | Playwright + axe across 3 viewports, zero Critical/Serious violations on shell landmarks | `apps/web/e2e/smoke-a11y.spec.ts`, `pnpm test:e2e` |
+| `03-architecture-and-contracts.md` §4–§5 | `BR-L4-005` | `REQ-L4-002` (script), `REQ-L4-007`, `REQ-L4-008`, `REQ-L4-009` | `US-L4-003` / `L4-T03` | 2000ms non-blocking flush; silent drop when unset/unreachable; server hooks never delay responses | `apps/api/test/unit/telemetry.unit.test.ts`, `apps/web/test/unit/telemetry.test.ts` |
+| `03-architecture-and-contracts.md` §3–§4, `05-quality-and-gate0.md` §1 | `BR-L4-006` | `REQ-L4-007`, `REQ-L4-008`, `REQ-L4-009` | `US-L4-003` / `L4-T03` | PII masked/redacted before enqueue; zero raw secrets/emails in payloads | Same telemetry unit tests + lint boundary |
