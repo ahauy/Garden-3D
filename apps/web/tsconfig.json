@@ -28,6 +28,8 @@
     "test/**/*.ts",
     "test/**/*.tsx",
     "next.config.ts",
+    "playwright.config.ts",
+    "e2e/**/*.ts",
     "vitest.config.ts",
     ".next/types/**/*.ts"
   ],
