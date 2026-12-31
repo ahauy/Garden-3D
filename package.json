@@ -12,10 +12,11 @@
     "typecheck": "pnpm -r typecheck",
     "i18n:check": "pnpm --filter @greenspace/web i18n:check",
     "build:web": "pnpm --filter @greenspace/web build",
-    "test:unit": "vitest run --config vitest.config.ts packages/sim-engine/test apps/api/test/unit",
+    "test:unit": "vitest run --project unit",
     "test:web": "pnpm --filter @greenspace/web test",
-    "test:contract": "vitest run --config vitest.config.ts packages/contracts/test",
-    "test:integration": "vitest run --config vitest.config.ts apps/api/test/integration",
+    "test:contract": "vitest run --project contract",
+    "test:integration": "vitest run --project integration --no-file-parallelism",
+    "test:e2e": "pnpm --filter @greenspace/web test:e2e",
     "test": "pnpm test:unit && pnpm test:web && pnpm test:contract && pnpm test:integration"
   },
   "devDependencies": {
