@@ -31,6 +31,37 @@ export default tseslint.config(
           ],
         },
       ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'Math', property: 'random', message: 'Math.random is forbidden in packages/sim-engine; use seeded simulation RNG.' },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "MemberExpression[property.name='random'][object.name='Math']",
+          message: 'Math.random is forbidden in packages/sim-engine; use seeded simulation RNG.',
+        },
+        {
+          selector: "MemberExpression[property.value='random'][object.name='Math']",
+          message: 'Math.random is forbidden in packages/sim-engine; use seeded simulation RNG.',
+        },
+        {
+          selector: "MemberExpression[property.name='random'][object.property.name='Math']",
+          message: 'Math.random is forbidden in packages/sim-engine; use seeded simulation RNG.',
+        },
+        {
+          selector: "MemberExpression[property.name='random'][object.property.value='Math']",
+          message: 'Math.random is forbidden in packages/sim-engine; use seeded simulation RNG.',
+        },
+        {
+          selector: "MemberExpression[property.value='random'][object.property.name='Math']",
+          message: 'Math.random is forbidden in packages/sim-engine; use seeded simulation RNG.',
+        },
+        {
+          selector: "MemberExpression[property.value='random'][object.property.value='Math']",
+          message: 'Math.random is forbidden in packages/sim-engine; use seeded simulation RNG.',
+        },
+      ],
     },
   },
   {
