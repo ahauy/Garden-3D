@@ -990,15 +990,200 @@
       "kind": "file",
       "source": "AGENTS.md",
       "hash": "118bf1a1b5f7ce317f3ca4dec6ccbceb755c8b2a0295392cd30242e166738c55"
+    },
+    ".opencode/opencode.json": {
+      "kind": "file",
+      "source": "AGENTS.md",
+      "hash": "674a4547502421513d2781410c401b836f72c8f2ff263ae1e89e76ec78099338"
+    },
+    ".opencode/commands/command-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "cda0bf755dec768c1578c92eff092fafbbdd429064fcf5ede4bd94b793074f85"
+    },
+    ".opencode/commands/continue.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "cda0bf755dec768c1578c92eff092fafbbdd429064fcf5ede4bd94b793074f85"
+    },
+    ".opencode/commands/next.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "cda0bf755dec768c1578c92eff092fafbbdd429064fcf5ede4bd94b793074f85"
+    },
+    ".opencode/commands/auto-continue-project.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-continue-project/SKILL.md",
+      "hash": "cda0bf755dec768c1578c92eff092fafbbdd429064fcf5ede4bd94b793074f85"
+    },
+    ".opencode/commands/command-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "2ad4bfff55c9727cd91fb04c95243f826f3cf49ab4c24fbf105c5a6d588af467"
+    },
+    ".opencode/commands/devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "2ad4bfff55c9727cd91fb04c95243f826f3cf49ab4c24fbf105c5a6d588af467"
+    },
+    ".opencode/commands/setup-devops.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "2ad4bfff55c9727cd91fb04c95243f826f3cf49ab4c24fbf105c5a6d588af467"
+    },
+    ".opencode/commands/cicd.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-devops/SKILL.md",
+      "hash": "2ad4bfff55c9727cd91fb04c95243f826f3cf49ab4c24fbf105c5a6d588af467"
+    },
+    ".opencode/commands/command-generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "31c9a04c882f67aa2fccbd7627ba270dee76e6b75dcf117af8bbb1508f28c2fc"
+    },
+    ".opencode/commands/generate-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "31c9a04c882f67aa2fccbd7627ba270dee76e6b75dcf117af8bbb1508f28c2fc"
+    },
+    ".opencode/commands/create-roadmap.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "31c9a04c882f67aa2fccbd7627ba270dee76e6b75dcf117af8bbb1508f28c2fc"
+    },
+    ".opencode/commands/plan-backlog.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-generate-backlog/SKILL.md",
+      "hash": "31c9a04c882f67aa2fccbd7627ba270dee76e6b75dcf117af8bbb1508f28c2fc"
+    },
+    ".opencode/commands/command-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "83306d65d67385b5ba5e239f33100e0d918ac536a96d2dec892998fd9260fd70"
+    },
+    ".opencode/commands/git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "83306d65d67385b5ba5e239f33100e0d918ac536a96d2dec892998fd9260fd70"
+    },
+    ".opencode/commands/push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "83306d65d67385b5ba5e239f33100e0d918ac536a96d2dec892998fd9260fd70"
+    },
+    ".opencode/commands/ship.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "83306d65d67385b5ba5e239f33100e0d918ac536a96d2dec892998fd9260fd70"
+    },
+    ".opencode/commands/auto-git-push.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-git-push/SKILL.md",
+      "hash": "83306d65d67385b5ba5e239f33100e0d918ac536a96d2dec892998fd9260fd70"
+    },
+    ".opencode/commands/command-project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cd5c61eb4e40bb8c18749277b8dffc617ddb0ad52cbe80e1ef1291a49c59fbcb"
+    },
+    ".opencode/commands/project-foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cd5c61eb4e40bb8c18749277b8dffc617ddb0ad52cbe80e1ef1291a49c59fbcb"
+    },
+    ".opencode/commands/foundation.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cd5c61eb4e40bb8c18749277b8dffc617ddb0ad52cbe80e1ef1291a49c59fbcb"
+    },
+    ".opencode/commands/project-init.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-project-foundation/SKILL.md",
+      "hash": "cd5c61eb4e40bb8c18749277b8dffc617ddb0ad52cbe80e1ef1291a49c59fbcb"
+    },
+    ".opencode/commands/command-resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "13dab2e001c94a3ad39828bfe376d7acb7118beea92529a6b0ea7f9258cc5fb8"
+    },
+    ".opencode/commands/resume.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "13dab2e001c94a3ad39828bfe376d7acb7118beea92529a6b0ea7f9258cc5fb8"
+    },
+    ".opencode/commands/continue-session.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-resume/SKILL.md",
+      "hash": "13dab2e001c94a3ad39828bfe376d7acb7118beea92529a6b0ea7f9258cc5fb8"
+    },
+    ".opencode/commands/command-skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "fe3b35447784d9269e2e77454279c473de335ac9b01182ac8fe3cc84048809c3"
+    },
+    ".opencode/commands/skill-setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "fe3b35447784d9269e2e77454279c473de335ac9b01182ac8fe3cc84048809c3"
+    },
+    ".opencode/commands/setup-workspace.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "fe3b35447784d9269e2e77454279c473de335ac9b01182ac8fe3cc84048809c3"
+    },
+    ".opencode/commands/setup-skills.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "fe3b35447784d9269e2e77454279c473de335ac9b01182ac8fe3cc84048809c3"
+    },
+    ".opencode/commands/setup.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-skill-setup/SKILL.md",
+      "hash": "fe3b35447784d9269e2e77454279c473de335ac9b01182ac8fe3cc84048809c3"
+    },
+    ".opencode/commands/command-update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "8d65c689f10909a4c95179dd429eb5590c66281b21dcca0de8ae4518fcb79ca8"
+    },
+    ".opencode/commands/update.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "8d65c689f10909a4c95179dd429eb5590c66281b21dcca0de8ae4518fcb79ca8"
+    },
+    ".opencode/commands/upgrade.md": {
+      "kind": "file",
+      "source": ".agents/skills/command-update/SKILL.md",
+      "hash": "8d65c689f10909a4c95179dd429eb5590c66281b21dcca0de8ae4518fcb79ca8"
+    },
+    ".opencode/commands/intake-classifier.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "c9acf1bdc3ef4ef83cff7af8c95cfa9a7a86c2f2db3057679861ae137cb55af4"
+    },
+    ".opencode/commands/full.md": {
+      "kind": "file",
+      "source": ".agents/skills/intake-classifier/SKILL.md",
+      "hash": "c9acf1bdc3ef4ef83cff7af8c95cfa9a7a86c2f2db3057679861ae137cb55af4"
+    },
+    ".opencode/agents/code-explorer.md": {
+      "kind": "file",
+      "source": ".agents/agents/code-explorer.md",
+      "hash": "232ee76e6374f7db6c28b40a7a8385c8fc05040007683f503060d07150cff5f4"
+    },
+    ".opencode/agents/code-reviewer.md": {
+      "kind": "file",
+      "source": ".agents/agents/code-reviewer.md",
+      "hash": "3b4566351c0ab620e3576437ec1ece4b3abcab55c4a496368b0f63b6eb12f087"
+    },
+    ".opencode/agents/slice-implementer.md": {
+      "kind": "file",
+      "source": ".agents/agents/slice-implementer.md",
+      "hash": "cfb6e1bea65f820b461cdc833f5170f5cc0b8a73670e1b5d6b929c7e23772ef3"
     }
   },
   "mode": "link",
   "harnesses": [
-    "claude",
-    "cursor",
-    "windsurf",
-    "copilot",
-    "gemini",
-    "workbuddy"
+    "opencode"
   ]
 }

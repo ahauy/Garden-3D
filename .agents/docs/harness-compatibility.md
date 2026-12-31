@@ -31,7 +31,7 @@ node .agents/scripts/sync-harnesses.mjs --clean
 | **Antigravity** | `AGENTS.md` + `.agents/skills/<name>/SKILL.md` (phẳng 1 cấp), `.agents/hooks.json`, `.agents/agents/` | không cần — native | **Đầy đủ** (gốc của framework) |
 | **Claude Code** | `CLAUDE.md` (+ `@import`), `.claude/skills/`, `.claude/agents/`, `.claude/settings.json` | `CLAUDE.md`, fan-out skills, convert agents | **Đầy đủ** (hooks đã chuẩn hoá) |
 | **WorkBuddy** | `AGENTS.md` (project guidance), `.workbuddy-ai/skills/`, `~/.workbuddy-ai/mcp.json` | fan-out skills + note | **Cao** (MCP tuỳ chọn) |
-| **OpenCode** | `AGENTS.md`, `.agents/skills/<name>/SKILL.md` (native) | không cần — native | **Cao** (không có hooks) |
+| **OpenCode** | `AGENTS.md`, `.agents/skills/<name>/SKILL.md` (native), `.opencode/commands/`, `.opencode/agents/`, `.opencode/opencode.json` | permissions + command wrappers + subagents (skills & `AGENTS.md` native) | **Cao** (không có hooks) |
 | **Cursor** | `.cursor/rules/*.mdc` (`alwaysApply`), `AGENTS.md` | `.cursor/rules/00-uaw.mdc` | **Cao** (không có hooks) |
 | **Windsurf** | `.windsurf/rules/*.md` (`trigger`), `AGENTS.md` | `.windsurf/rules/uaw.md` | **Cao** (không có hooks) |
 | **GitHub Copilot** | `.github/copilot-instructions.md`, `.github/instructions/*.md` | `copilot-instructions.md` | **Trung bình** (không chạy skill, không hook) |
@@ -52,6 +52,7 @@ khi thấy file trong thư mục command **của nó**. `sync-harnesses` sinh c�
 | Windsurf | `.windsurf/workflows/` | `.md` (workflow) | — | có |
 | GitHub Copilot | `.github/prompts/` | `.prompt.md` | — | có |
 | Gemini CLI | `.gemini/commands/` | `.toml` | `{{args}}` | có |
+| **OpenCode** | `.opencode/commands/` | `.md` | `$ARGUMENTS` | có |
 | **Antigravity** | `.agents/skills/<name>/SKILL.md` (native) | `SKILL.md` | — | **không** (định tuyến qua `description`) |
 | **Codex CLI** | `.agents/skills/<name>/SKILL.md` (native, `$name`) | `SKILL.md` | — | **không** (định tuyến qua `description`) |
 | **WorkBuddy** | `.workbuddy-ai/skills/` | `SKILL.md` | — | **không** |
