@@ -29,4 +29,8 @@
 
 ## Implementation Closeout Note (Appended Post-Gate 4)
 
-_(pending — appended after implementation, review, and documentation gates)_
+- **Date:** `2026-12-31` · **Status:** `DEV_COMPLETE` (engineering completion; not a deployment claim)
+- **Implemented:** All `L4-T01..T03` slices (PG16 Docker Compose + restricted `greenspace_app` role; Vitest workspace + per-run isolated integration DB; `sim-engine` import/`Math.random` ESLint boundary + probes; `@greenspace/contracts/test-fixtures` synthetic botanical/account factories; Playwright + `@axe-core/playwright` 3-viewport smoke/a11y suite; API + browser-safe web non-blocking Sentry/OTel adapters with 2000ms timeout, bounded queue, PII sanitization, silent drop, Fastify hooks). Pre-existing `LocaleSwitchButton` WCAG 2.5.3 defect fixed.
+- **Verification:** `docker compose config`, `pnpm lint`, `pnpm typecheck`, `pnpm i18n:check`, `pnpm test:unit` (69), `pnpm test:contract` (11), `pnpm test:web` (52), `pnpm test:integration` (11 ×2 same `DATABASE_URL`, 0 leftover DBs), `pnpm test:e2e` (3/3 viewports) — all PASS.
+- **Review:** Gate 3 adversarial `code-reviewer` Round 1 → fixes → Round 2 `APPROVE` with `0` unresolved Critical/High/Medium; `LEAN-001` accepted debt documented with `ponytail:` upgrade path. See `implementation/review-report.md`.
+- **Documentation:** `docs/features/l4-infra-and-quality/README.md` + index row in `docs/features/README.md`; `CONTEXT.md` module map updated; shard and queue marked done.
