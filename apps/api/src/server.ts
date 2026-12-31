@@ -25,6 +25,11 @@ import {
 } from './infrastructure/db/repositories/index.js';
 import { createApiLogger } from './infrastructure/logging/logger.js';
 import {
+  createTelemetry,
+  DEFAULT_TELEMETRY_TIMEOUT_MS,
+  type TelemetryClient,
+} from './infrastructure/telemetry/index.js';
+import {
   normalizePathname,
   recordAuthorizationDenied,
   registerAuthEnforcement,
@@ -63,6 +68,7 @@ export interface CreateApiServerOptions {
   readonly rateLimit?: RateLimitPluginOptions | undefined;
   readonly idempotency?: IdempotencyPluginOptions | undefined;
   readonly now?: (() => Date) | undefined;
+  readonly telemetry?: TelemetryClient | undefined;
 }
 
 export type ApiServerInstance = ReturnType<typeof createApiServer>;
@@ -137,8 +143,83 @@ export function createDatabaseRepositories(
   };
 }
 
+function resolveRouteLabel(request: FastifyRequest): string {
+  const routeUrl = request.routeOptions?.url;
+  if (typeof routeUrl === 'string' && routeUrl.length > 0) {
+    return routeUrl;
+  }
+  return '<unmatched>';
+}
+
+function shouldCaptureTelemetryError(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) {
+    return true;
+  }
+  const record = error as { statusCode?: unknown; status?: unknown };
+  const status = record.statusCode ?? record.status;
+  return typeof status !== 'number' || status >= 500;
+}
+
+async function boundTelemetryFlush(telemetry: TelemetryClient): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const flushPromise = Promise.resolve()
+      .then(() => telemetry.flush())
+      .catch(() => undefined);
+    const timeoutPromise = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, DEFAULT_TELEMETRY_TIMEOUT_MS);
+    });
+    await Promise.race([flushPromise, timeoutPromise]);
+  } catch {
+    // Telemetry flush failures never fail server shutdown.
+  } finally {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+    }
+  }
+}
+
+function registerTelemetryHooks(app: FastifyInstance, telemetry: TelemetryClient): void {
+  app.addHook('onError', (request, _reply, error, done) => {
+    if (shouldCaptureTelemetryError(error)) {
+      try {
+        telemetry.captureError(error, {
+          request_id: request.id,
+          method: request.method,
+          route: resolveRouteLabel(request),
+        });
+      } catch {
+        // Telemetry never fails a request.
+      }
+    }
+    done();
+  });
+
+  app.addHook('onResponse', (request, reply, done) => {
+    try {
+      telemetry.recordLatency({
+        name: `${request.method} ${resolveRouteLabel(request)}`,
+        durationMs: reply.elapsedTime,
+        status: reply.statusCode >= 500 ? 'error' : 'ok',
+        attributes: {
+          'http.method': request.method,
+          'http.status_code': reply.statusCode,
+        },
+      });
+    } catch {
+      // Telemetry never fails a request.
+    }
+    done();
+  });
+
+  app.addHook('onClose', async () => {
+    await boundTelemetryFlush(telemetry);
+  });
+}
+
 export function createApiServer(options: CreateApiServerOptions) {
   const logger: FastifyBaseLogger = options.logger ?? createApiLogger();
+  const telemetry = options.telemetry ?? createTelemetry();
   const app = buildBaseFastify(logger);
 
   app.setValidatorCompiler(validatorCompiler);
@@ -148,6 +229,8 @@ export function createApiServer(options: CreateApiServerOptions) {
     reply.header('X-Request-Id', request.id);
     return payload;
   });
+
+  registerTelemetryHooks(app, telemetry);
 
   registerEnvelopePlugin(app);
   registerCorsAllowlistHook(

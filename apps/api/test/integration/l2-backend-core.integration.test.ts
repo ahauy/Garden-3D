@@ -1,4 +1,5 @@
 import { createSuccessEnvelopeSchema, ErrorEnvelopeSchema } from '@greenspace/contracts';
+import { createSyntheticAccount } from '@greenspace/contracts/test-fixtures';
 import { eq } from 'drizzle-orm';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -44,36 +45,46 @@ async function seedActors(db: DatabaseClient): Promise<SeededActors> {
   const future = new Date(Date.now() + 3_600_000);
   const past = new Date(Date.now() - 3_600_000);
 
+  const playerAccount = createSyntheticAccount({ suffix: 'player-l2' });
+  const adminAccount = createSyntheticAccount({ suffix: 'admin-l2', role: 'admin' });
+  const pendingAccount = createSyntheticAccount({
+    suffix: 'pending-l2',
+    status: 'pending_erasure',
+  });
+
   const [player] = await db
     .insert(users)
     .values({
-      email: 'player-l2@example.test',
-      displayName: 'Player L2',
-      role: 'player',
-      status: 'active',
-      ageGateMode: 'self_16_plus',
+      email: playerAccount.email,
+      displayName: playerAccount.displayName,
+      role: playerAccount.role,
+      locale: playerAccount.locale,
+      status: playerAccount.status,
+      ageGateMode: playerAccount.ageGateMode,
     })
     .returning();
 
   const [admin] = await db
     .insert(users)
     .values({
-      email: 'admin-l2@example.test',
-      displayName: 'Admin L2',
-      role: 'admin',
-      status: 'active',
-      ageGateMode: 'self_16_plus',
+      email: adminAccount.email,
+      displayName: adminAccount.displayName,
+      role: adminAccount.role,
+      locale: adminAccount.locale,
+      status: adminAccount.status,
+      ageGateMode: adminAccount.ageGateMode,
     })
     .returning();
 
   const [pending] = await db
     .insert(users)
     .values({
-      email: 'pending-l2@example.test',
-      displayName: 'Pending L2',
-      role: 'player',
-      status: 'pending_erasure',
-      ageGateMode: 'self_16_plus',
+      email: pendingAccount.email,
+      displayName: pendingAccount.displayName,
+      role: pendingAccount.role,
+      locale: pendingAccount.locale,
+      status: pendingAccount.status,
+      ageGateMode: pendingAccount.ageGateMode,
       deletionRequestedAt: new Date(),
       purgeAfterAt: new Date(Date.now() + 14 * 86_400_000),
     })
