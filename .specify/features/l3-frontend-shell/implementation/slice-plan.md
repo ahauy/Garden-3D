@@ -1,0 +1,8 @@
+# Slice Plan — L3 Frontend Shell (`l3-frontend-shell`)
+
+| Slice | Scope | Owned Files | Execution Mode |
+| --- | --- | --- | --- |
+| `SLICE-L3-01` | Workspace bootstrap (`apps/web`), ESLint/scripts wiring, same-origin `/api/v1/*` BFF config, `DESIGN.md` tokens & typography, bilingual `vi-VN`/`en-US` i18n + parity script | `apps/web/package.json`, `apps/web/tsconfig.json`, `apps/web/postcss.config.mjs`, `apps/web/next.config.ts`, `apps/web/vitest.config.ts`, `apps/web/src/lib/bff-config.ts`, `apps/web/src/styles/tokens.css`, `apps/web/src/app/**`, `apps/web/src/i18n/**`, `apps/web/scripts/check-i18n-parity.mjs`, `apps/web/test/unit/{bff-and-tokens,i18n}.test.ts`, `eslint.config.mjs`, `package.json` | Sequential foundation |
+| `SLICE-L3-02` | Responsive layout shells `SHELL-01` (`PublicEntryShell`), `SHELL-02` (`WorkbenchShell` 3 viewport bands), `SHELL-03` (`AdminStudioShell`) | `apps/web/src/components/shells/**`, `apps/web/test/unit/shells.test.tsx` | Parallel subagent (`slice-implementer`) |
+| `SLICE-L3-03` | Global 4-State UX primitives (`EmptyState`, `LoadingState`, `ErrorState`, `SuccessState`, `StableHoverAnchor`), exhaustive 13-code error mapper, `useReducedMotion`, `localStorage` graphics store | `apps/web/src/lib/{reduced-motion,graphics-prefs}.ts`, `apps/web/src/components/ux-states/**`, `apps/web/test/unit/{ux-states,hooks-and-prefs}.test.tsx` | Parallel subagent (`slice-implementer`) |
+| `SLICE-L3-04` | Root page shell integration + live Fastify `/api/v1/health` BFF proxy integration test + full build/lint/typecheck/test verification | `apps/web/src/app/page.tsx`, `apps/web/test/integration/bff-health-proxy.test.ts` | Sequential integration |
