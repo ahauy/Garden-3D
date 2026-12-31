@@ -1,0 +1,53 @@
+# CONTEXT.md — Shared Language (Ubiquitous Language)
+
+> **Purpose:** A single "shared language" for human developers and AI agents. Agents read this file to decode project-specific jargon instead of guessing every time. This implements the Ubiquitous Language pattern (Eric Evans, _Domain-Driven Design_) — origin: `mattpocock/skills`.
+>
+> **Role in Framework:** `CONTEXT.md` serves as the "Data Plane" bridging the Control Plane (BA pipeline & governance) with execution. Whenever `domain-modeling` or an elicitation interview introduces or refines a domain concept, it must **update inline** this file. Nobody reinvents terminology across sessions.
+
+## Usage Rules
+
+1. **One-line concise definitions** for each term — do not replicate extensive documentation.
+2. **Before / After** comparisons to demonstrate value: verbose phrase (Before) → concise shorthand (After).
+3. **Naming consistency:** variables, functions, components, and files must strictly adhere to the terms established here.
+4. **Update inline:** whenever a decision or definition surfaces during elicitation or domain modeling, add or update the entry immediately (link to the relevant ADR if it is an architectural decision).
+5. **Soft immutability:** never delete terms already in use across the codebase; mark them as `deprecated → alias`.
+
+## Glossary (GreenSpace 3D)
+
+| Term | Short definition | Before (verbose) | After (concise) | Notes |
+| --- | --- | --- | --- | --- |
+| **Growing Space** (`GrowingSpace`) | A player-owned personal 3D gardening area instantiated from one of the 4 environment types | "khu vực trồng cây riêng của mỗi người chơi" | "**Growing Space**" | `BR-GLOBAL-003` |
+| **Space Environment Type** (`SpaceEnvironmentType`) | One of 4 selectable physical contexts (`mini_rooftop`, `balcony`, `open_plot`, `greenhouse`) defining microclimate constraints | "4 loại bối cảnh sân thượng, ban công, mảnh đất, nhà kính" | "**Space Environment Type**" | `02-domain-and-data.md` |
+| **Microclimate** | Environmental modifiers of a `GrowingSpace` (`temperature`, `humidity`, `weather_exposure`, sunlight angle) that interact with plant care | "điều kiện nắng, mưa, nhiệt độ, độ ẩm riêng của từng không gian" | "**Microclimate**" | `BR-GLOBAL-004` |
+| **Five Care Factors** | Core horticultural inputs evaluated per tick in integer basis points (`0..10000`): `moisture`, `light`, `soil_type` (with derived static `pH`), `nutrients`, and `pest_pressure` | "5 yếu tố nước, ánh sáng, loại đất, phân bón và sâu bệnh" | "**Five Care Factors**" | `BR-GLOBAL-004` |
+| **Sim Engine** (`sim-engine`) | Pure TypeScript deterministic botanical simulation core (integer basis-point math + seeded PRNG) shared between the 60fps browser client and backend replay validator | "động cơ tính toán sinh trưởng cây dùng chung giữa client và server" | "**Sim Engine**" | [ADR-002](adr/ADR-002-deterministic-shared-simulation-engine.md) |
+| **Command-Batch Replay** (`CommandBatchReplay`) | Sync protocol where client sends ordered care/time commands from `expected_version` and server replays `sim-engine` against persisted `rng_state` | "cơ chế gửi danh sách thao tác để server chạy lại mô phỏng chống gian lận" | "**Command-Batch Replay**" | `BR-GLOBAL-005`, [ADR-002](adr/ADR-002-deterministic-shared-simulation-engine.md) |
+| **Fast-Forward** | Player-triggered compressed-time advancement (`+6h` or `+24h`, max `<= 7 sim days`/batch) running deterministic `sim-engine` ticks immediately | "nút tua nhanh thời gian để xem cây lớn hoặc phản ứng ngay" | "**Fast-Forward**" | `BR-GLOBAL-005` |
+| **Stress Episode** (`StressEpisode`) | A contiguous plant-stress cycle for one `primary_cause` tracked by a single `DiagnosisReport` (`open -> recovered | died | replanted`) without duplicate alert spam | "một đợt cây bị bệnh liên tục từ lúc phát triệu chứng đến khi hồi phục hoặc chết" | "**Stress Episode**" | `BR-GLOBAL-006`, `OBJ-001` |
+| **Diagnosis Report** (`DiagnosisReport`) | Localized (`vi-VN`/`en-US`) episode-scoped cause-and-effect explanation, rescue guide, and resolution outcome emitted when a plant enters `Stressed`, `Wilting`, or `Dead` | "phiếu chẩn đoán giải thích vì sao cây bị yếu/héo/chết và cách cứu" | "**Diagnosis Report**" | `BR-GLOBAL-006` |
+| **Botanical Almanac** (`AlmanacEntry`) | Unlockable encyclopedia entries documenting real care knowledge per `PlantSpecies` as players reach healthy milestones | "sổ tay kiến thức thực vật mở khóa dần khi chăm cây khỏe" | "**Botanical Almanac**" | `BR-GLOBAL-007` |
+| **Mastery Badge** (`MasteryBadge`) | Idempotent achievement awarded when a player demonstrates healthy plant-care milestones or scenario mastery | "huy hiệu thành thạo chăm sóc cây trồng" | "**Mastery Badge**" | `BR-GLOBAL-007` |
+| **Guided Care Scenario** (`CareScenario`) | Short, goal-oriented plant-care or species-selection challenge (`allowed_species_ids[]`) staged in an isolated scenario `GrowingSpace` | "nhiệm vụ hoặc tình huống thực hành chăm sóc cây ngắn" | "**Guided Care Scenario**" | `01-product-foundation.md`, `02-domain-and-data.md` |
+| **Parental Consent Gate** | Registration gate where learners `>= 16` self-register and learners `< 16` register with a Parent/Guardian email and explicit guardian consent attestation | "cổng xác nhận tuổi và đồng ý của phụ huynh cho trẻ dưới 16 tuổi" | "**Parental Consent Gate**" | `BR-GLOBAL-009`, [ADR-003](adr/ADR-003-auth-and-minimal-pii-all-ages.md) |
+| **2D Fallback Mode** | Device-local (`localStorage`) lightweight non-WebGL interactive representation of a `GrowingSpace` preserving full telemetry and care actions on weak GPUs | "chế độ hiển thị 2D khi thiết bị có WebGL yếu" | "**2D Fallback Mode**" | `04-ux-and-screens.md`, `DESIGN.md` |
+
+### Examples (Illustrative, from mattpocock/skills)
+
+| Before                                                                                                               | After                                                    |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| "There's a problem when a lesson inside a section of a course is made 'real' (i.e. given a spot in the file system)" | "There's a problem with the **materialization cascade**" |
+
+## Where to Look
+
+- **Scan codebase** to identify existing implicit terms or jargon not yet cataloged here → add them to the table.
+- **`adr/`** for load-bearing architectural decisions that require extensive rationale (link from the glossary where applicable).
+- **`.specify/features/<slug>/`** for full business rules and finite state machines (this file is an index of ubiquitous language, not a substitute for formal SRS documents).
+
+## Module Map
+
+| Module | Responsibility | Public Interface | Depends On |
+| --- | --- | --- | --- |
+| `packages/sim-engine` (`@greenspace/sim-engine`) | Pure deterministic integer basis-point (`0..10000`) botanical simulation boundary & rules | `packages/sim-engine/src/index.ts` (`BP_MIN`, `BP_MAX`, `BasisPoints`, `assertBasisPoints`) | *None* (zero runtime dependencies; `ADR-002`) |
+| `packages/contracts` (`@greenspace/contracts`) | Shared Zod response/error envelopes, domain primitives, and 13 `ERR_<DOMAIN>_###` codes + HTTP status map | `packages/contracts/src/index.ts` | `zod` |
+| `apps/api` (`@greenspace/api`) | Fastify 5 backend, Drizzle PostgreSQL 16 13-table schema & migrations, `greenspace_app` role permissions, and write-time `HMAC-SHA256` audit helper | `apps/api/src/infrastructure/{db,audit}/index.ts` (`L1`); HTTP routes & CLI added in `L2` / `US-ADM-01` | `@greenspace/contracts`, `@greenspace/sim-engine`, `drizzle-orm`, `pg` |
+| `apps/web` (`@greenspace/web`, planned `L3`) | Next.js 15 App Router UI, same-origin `/api/v1/*` BFF, R3F 3D scene & Web Worker runner | Added in `L3` | `@greenspace/contracts`, `@greenspace/sim-engine` |
