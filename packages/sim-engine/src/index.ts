@@ -1,7 +1,86 @@
 export {
+  addBasisPoints,
   assertBasisPoints,
   BP_MAX,
   BP_MIN,
+  clampBasisPoints,
   isBasisPoints,
+  scaleBasisPoints,
   type BasisPoints,
 } from './basis-points.js';
+
+export {
+  nextRngInt,
+  nextRngValue,
+  normalizeRngState,
+  type RngIntResult,
+  type RngUint64Result,
+} from './prng.js';
+
+export {
+  formatPhTenths,
+  getSoilProfile,
+  isSoilType,
+  SOIL_PROFILES,
+  SOIL_TYPES,
+  type SoilProfile,
+  type SoilType,
+} from './soil.js';
+
+export {
+  DIAGNOSIS_CAUSE_PRECEDENCE,
+  DIAGNOSIS_SEVERITIES,
+  GROWTH_STAGES,
+  HEALTH_STATES,
+  MAX_BATCH_COMMANDS,
+  MAX_BATCH_MINUTES,
+  MAX_PLANT_SLOTS,
+  POOR_SOIL_DEVIATION_BP,
+  SimValidationError,
+  SPACE_ENVIRONMENT_TYPES,
+  STRESS_EPISODE_OUTCOMES,
+  TICK_MINUTES,
+  type ActiveStressEpisode,
+  type AdjustLightCommand,
+  type AdvanceMinutesCommand,
+  type CauseEvaluation,
+  type DiagnosisCause,
+  type DiagnosisOutcome,
+  type DiagnosisSeverity,
+  type FactorSnapshot,
+  type FertilizeCommand,
+  type GrowthStage,
+  type GrowthStageThresholds,
+  type HarvestOrClearCommand,
+  type HealthState,
+  type MicroclimateState,
+  type PlantCommand,
+  type PlantHarvestedOrClearedEvent,
+  type PlantInstanceState,
+  type PlantMaturedEvent,
+  type PlantStageChangedEvent,
+  type SimErrorCode,
+  type SimulationBatchResult,
+  type SimulationCommand,
+  type SimulationEvent,
+  type SimulationSpaceState,
+  type SpaceEnvironmentType,
+  type SpeciesCatalog,
+  type SpeciesSimConfig,
+  type StressEpisodeClosedEvent,
+  type StressEpisodeCloseOutcome,
+  type StressEpisodeEscalatedEvent,
+  type StressEpisodeOpenedEvent,
+  type TreatPestsCommand,
+  type WaterCommand,
+} from './types.js';
+
+export {
+  buildFactorSnapshot,
+  evaluateActiveCauses,
+  selectDominantCause,
+  stepLivingPlantTick,
+  type PlantTickResult,
+} from './evaluation.js';
+
+export { stepSimulationBatch } from './engine.js';
