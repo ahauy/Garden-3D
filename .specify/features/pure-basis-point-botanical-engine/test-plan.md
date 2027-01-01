@@ -1,0 +1,16 @@
+# Test Plan — Pure Basis-Point Botanical Simulation Engine (`US-SIM-01`)
+
+| Test ID | Target REQ / AC | Scenario & Expected Observable Result |
+| --- | --- | --- |
+| `TC-SIM-01` | `REQ-SIM-001` / AC-1 | `clampBasisPoints`, `addBasisPoints`, `scaleBasisPoints` clamp to `[0..10000]`, preserve integer truncation (`-0` normalized to `0`), reject non-integers (`RangeError`), preserve `L1` exports |
+| `TC-SIM-02` | `REQ-SIM-002` / AC-1 | SplitMix64 `BigInt` PRNG produces bit-identical sequences from same seed, stays in signed 64-bit bounds, distributes integers across `[min..max]`, rejects invalid bounds |
+| `TC-SIM-03` | `REQ-SIM-003` / AC-2 | All 5 canonical soils (`loamy`, `sandy`, `clay`, `peat`, `chalky`) return exact `phTenths` (`65`, `60`, `72`, `52`, `78`) and `phDisplay` (`'6.5'`..`'7.8'`); unknown soil throws `SimValidationError('ERR_SPACE_002')` |
+| `TC-SIM-04` | `REQ-SIM-004` / AC-1 | Rejects `> 100` commands, `minutes <= 0`, non-multiple-of-10 minutes, cumulative `> 10,080` minutes (`ERR_SIM_001`), `maxPlantSlots` outside `1..16` (`ERR_SPACE_002`), negative `simClockMinutes` |
+| `TC-SIM-05` | `REQ-SIM-005` / AC-2 | `plant` validates slot bounds, occupied slot, unknown soil (`ERR_SPACE_002`), duplicate/empty `plantId`, unknown species, disallowed `allowedSpeciesIds` (`ERR_SIM_001`); suboptimal valid soil plants cleanly |
+| `TC-SIM-06` | `REQ-SIM-006` / AC-2, AC-3 | `water`, `fertilize`, `treat_pests`, `adjust_light` update living plant factors clamped to `0..10000`; reject out-of-range payloads, missing plant, or `dead` plant (`ERR_SIM_001`); `harvest_or_clear` removes plant and closes open episode as `replanted` |
+| `TC-SIM-07` | `REQ-SIM-007` / AC-1, AC-2 | Microclimate (`temperatureBp`, `humidityBp`, `weatherExposureBp`, `ambientLightBp`) + soil modifiers alter moisture drain and pest growth deterministically with pure integers |
+| `TC-SIM-08` | `REQ-SIM-008` / AC-2 | Every one of the 9 `DiagnosisCause` values (`overwater`, `underwater`, `low_light`, `sunburn`, `poor_soil`, `nutrient_deficit`, `nutrient_burn`, `pest_infestation`, `thermal_stress`) triggers accurately; largest deviation wins; exact ties follow `DIAGNOSIS_CAUSE_PRECEDENCE` |
+| `TC-SIM-09` | `REQ-SIM-009` / AC-2, AC-3 | Single-open `StressEpisode`: `healthy -> stressed` emits 1 `opened`; `stressed -> wilting` emits `escalated` (no duplicate `opened`); `wilting -> dead` emits `closed(died)`; rescue `wilting -> stressed -> healthy` emits `closed(recovered)`; cause switch closes old as `recovered` and opens new; instant lethal stress opens+closes cleanly |
+| `TC-SIM-10` | `REQ-SIM-010` / AC-2, AC-4 | Growth advances `seed -> sprout -> vegetative -> flowering_fruiting -> mature` only while `healthy`; pauses on `stressed`/`wilting`; stops permanently on `dead`; `matureUnlocked` stays `true` permanently while mature plant remains alive until `harvest_or_clear` or `dead` |
+| `TC-SIM-11` | `REQ-SIM-011` / AC-1 | Deeply frozen (`Object.freeze`) inputs never mutate; repeated `10,080`-minute (`7`-day) runs across 16 plants yield bit-identical output and execute in `< 100ms` |
+| `TC-SIM-12` | `REQ-SIM-012` / AC-1..4 | `100%` V8 branch coverage across all files in `packages/sim-engine/src/**/*.ts` + `TC-L1-02` & `TC-L4-03` boundary tests pass |
