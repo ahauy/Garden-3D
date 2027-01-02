@@ -1,0 +1,11 @@
+# Test Plan — `US-AUTH-01` (`landing-consent-and-signin`)
+
+| Test Case | Traces To | Suite | Expected Outcome |
+| --- | --- | --- | --- |
+| `TC-AUTH-01` | `AC-1`, `REQ-AUTH-005`, `REQ-AUTH-006` | Web Unit + E2E + API Integration | `/`, `/privacy`, `/terms` render bilingual without auth; `/spaces`, `/scenarios`, `/almanac`, `/settings`, `/admin/*` redirect `307` to `/`; `GET /api/v1/me` returns `401 ERR_AUTH_001` unauthenticated. |
+| `TC-AUTH-02` | `AC-2`, `REQ-AUTH-002` | API Unit + PG16 Integration + Web RTL | New registration without `self_16_plus` or without `< 16` Parent/Guardian email + explicit consent checkbox returns `400 ERR_AUTH_002` and persists `0` rows in `users`. |
+| `TC-AUTH-03` | `AC-3`, `REQ-AUTH-001`, `REQ-AUTH-003`, `REQ-AUTH-005` | PG16 Integration | Valid Email magic link (`self_16_plus` & `guardian_consented`) creates minimal-PII `users` row (zero DOB/phone/avatar), inserts SHA-256 `auth_sessions` row, sets `HttpOnly; Secure; SameSite=Lax` cookie, returns user from `GET /api/v1/me`, and rejects reused/expired link with `400 ERR_AUTH_002`. |
+| `TC-AUTH-04` | `AC-3`, `REQ-AUTH-004` | PG16 Integration | Valid Google OAuth callback creates/links user (`auth_accounts`), sets `auth_sessions` cookie, redirects to `/spaces`; invalid state/code or missing new-user consent returns `400 ERR_AUTH_002` with `0` persisted users. |
+| `TC-AUTH-05` | `AC-3`, `REQ-AUTH-005` | PG16 Integration | `POST /api/auth/signout` enforces CSRF `Origin` check (`403 ERR_AUTH_005` on bad origin), deletes `auth_sessions` row immediately, clears cookie, masks email in Pino logs (`u***@domain`), and makes subsequent `GET /api/v1/me` return `401 ERR_AUTH_001`. |
+| `TC-AUTH-06` | `AC-4`, `REQ-AUTH-003`, `REQ-AUTH-004`, `REQ-AUTH-007` | API Unit/Integration + Web RTL | Google OAuth `> 5s` timeout redirects/responds with localized fallback offering Email sign-in or retry; Email provider outage retries 2x and returns `503 ERR_SYS_001` with zero secret or stack-trace leakage. |
+| `TC-AUTH-07` | `AC-1`, `REQ-AUTH-007`, `REQ-AUTH-008` | Playwright E2E + `@axe-core/playwright` | `SCR-001` (`/`), `/privacy`, and `/terms` pass `axe-core` (0 critical/serious violations), zero horizontal overflow, and zero console/page errors in both `vi-VN` and `en-US` across desktop, compact, and mobile viewports. |
