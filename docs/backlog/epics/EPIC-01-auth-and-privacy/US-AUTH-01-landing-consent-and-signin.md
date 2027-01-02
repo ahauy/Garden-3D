@@ -2,7 +2,7 @@
 id: "US-AUTH-01"
 epic: "EPIC-01"
 slug: "landing-consent-and-signin"
-status: "todo"
+status: "done"
 effort: "M"
 context_budget: "single-session"
 priority: "P0"
@@ -42,42 +42,42 @@ layers:
 
 ### Acceptance Criteria (`AC-1..4`)
 
-- [ ] **AC-1:** Given an unauthenticated `Guest`, when visiting `/`, `/privacy`, or `/terms` (`SCR-001`, `SCR-011`), then bilingual (`vi-VN`/`en-US`) content renders without authentication, whereas visiting `/spaces`, `/scenarios`, `/almanac`, `/settings`, or `/admin/*` redirects to `/` (`401 ERR_AUTH_001` on `/api/v1/*`).
-- [ ] **AC-2:** Given a new user registering on `SCR-001`, when submitting without selecting `self_16_plus` or (`< 16` Parent/Guardian email + explicit guardian consent checkbox), then registration is rejected with `400 ERR_AUTH_002` and zero `User` row is persisted.
-- [ ] **AC-3:** Given valid `age_gate_mode` attestation and Email or Google OAuth sign-in, when authentication succeeds, then only `email`, `display_name`, `locale`, `age_gate_mode`, and `guardian_consent_at` (zero DOB/phone/avatar) are stored, an `auth_sessions` DB row is created with `HttpOnly; Secure; SameSite=Lax` cookie, and the user lands on `/spaces` (`SCR-002`).
-- [ ] **AC-4:** Given Google OAuth timeout (`> 5s`) or upstream email failure (`503 ERR_SYS_001`), when sign-in fails, then `SCR-001` displays localized fallback guidance (offering Email sign-in or retry) without leaking provider secrets or stack traces.
+- [x] **AC-1:** Given an unauthenticated `Guest`, when visiting `/`, `/privacy`, or `/terms` (`SCR-001`, `SCR-011`), then bilingual (`vi-VN`/`en-US`) content renders without authentication, whereas visiting `/spaces`, `/scenarios`, `/almanac`, `/settings`, or `/admin/*` redirects to `/` (`401 ERR_AUTH_001` on `/api/v1/*`).
+- [x] **AC-2:** Given a new user registering on `SCR-001`, when submitting without selecting `self_16_plus` or (`< 16` Parent/Guardian email + explicit guardian consent checkbox), then registration is rejected with `400 ERR_AUTH_002` and zero `User` row is persisted.
+- [x] **AC-3:** Given valid `age_gate_mode` attestation and Email or Google OAuth sign-in, when authentication succeeds, then only `email`, `display_name`, `locale`, `age_gate_mode`, and `guardian_consent_at` (zero DOB/phone/avatar) are stored, an `auth_sessions` DB row is created with `HttpOnly; Secure; SameSite=Lax` cookie, and the user lands on `/spaces` (`SCR-002`).
+- [x] **AC-4:** Given Google OAuth timeout (`> 5s`) or upstream email failure (`503 ERR_SYS_001`), when sign-in fails, then `SCR-001` displays localized fallback guidance (offering Email sign-in or retry) without leaking provider secrets or stack traces.
 
 ## 2. Tasks by Dependency Layer
 
 ### Layer 1 — Data & Schema
 
-- [ ] Wire Auth.js v5 Drizzle adapter to `users` (`email`, `display_name`, `age_gate_mode`, `guardian_consent_at`, `status`) and `auth_sessions` (`session_token_hash`, `expires_at`).
-- [ ] Enforce PII log-masking (`u***@domain`) across auth callbacks and sign-out session deletion.
+- [x] Wire Auth.js v5 Drizzle adapter to `users` (`email`, `display_name`, `age_gate_mode`, `guardian_consent_at`, `status`) and `auth_sessions` (`session_token_hash`, `expires_at`).
+- [x] Enforce PII log-masking (`u***@domain`) across auth callbacks and sign-out session deletion.
 
 ### Layer 2 — Domain Logic & Business Rules
 
-- [ ] Enforce `BR-GLOBAL-001` public route allowlist (`/`, `/privacy`, `/terms`, `/api/auth/*`, `/api/v1/health`) and `BR-GLOBAL-009` Parental Consent Gate invariants.
-- [ ] Revoke `auth_sessions` row immediately on explicit sign-out.
+- [x] Enforce `BR-GLOBAL-001` public route allowlist (`/`, `/privacy`, `/terms`, `/api/auth/*`, `/api/v1/health`) and `BR-GLOBAL-009` Parental Consent Gate invariants.
+- [x] Revoke `auth_sessions` row immediately on explicit sign-out.
 
 ### Layer 3 — API & Integration Contracts
 
-- [ ] Configure `/api/auth/*` Email & Google OAuth (`5s` timeout, fallback to Email) and `GET /api/v1/me` session introspection via same-origin Next.js BFF.
-- [ ] Map expired links, missing guardian consent, or invalid OAuth callbacks to `400 ERR_AUTH_002` and email provider outages to `503 ERR_SYS_001`.
+- [x] Configure `/api/auth/*` Email & Google OAuth (`5s` timeout, fallback to Email) and `GET /api/v1/me` session introspection via same-origin Next.js BFF.
+- [x] Map expired links, missing guardian consent, or invalid OAuth callbacks to `400 ERR_AUTH_002` and email provider outages to `503 ERR_SYS_001`.
 
 ### Layer 4 — UI & 4 UX States
 
-- [ ] Build `SCR-001` (`/`) inside `SHELL-01` using `DESIGN.md` warm parchment tokens (`#F7F6F2`), locale toggle (`vi-VN`/`en-US`), Parental Consent Gate controls, and `Empty`/`Loading`/`Error`/`Success` auth states.
-- [ ] Build static public `SCR-011` (`/privacy` and `/terms`) in `vi-VN` and `en-US` disclosing `NĐ 13/2023/NĐ-CP` Art. 20, COPPA, minimal PII, and 14d-grace/30d-erasure policy.
+- [x] Build `SCR-001` (`/`) inside `SHELL-01` using `DESIGN.md` warm parchment tokens (`#F7F6F2`), locale toggle (`vi-VN`/`en-US`), Parental Consent Gate controls, and `Empty`/`Loading`/`Error`/`Success` auth states.
+- [x] Build static public `SCR-011` (`/privacy` and `/terms`) in `vi-VN` and `en-US` disclosing `NĐ 13/2023/NĐ-CP` Art. 20, COPPA, minimal PII, and 14d-grace/30d-erasure policy.
 
 ### Layer 5 — Verification
 
-- [ ] Integration & contract tests covering `AC-1..4`, DB session revocation on logout, CSRF `Origin` check, and mocked Google OAuth / Email provider failures.
-- [ ] Playwright E2E + `axe-core` check for `SCR-001` and `SCR-011` in both `vi-VN` and `en-US`.
+- [x] Integration & contract tests covering `AC-1..4`, DB session revocation on logout, CSRF `Origin` check, and mocked Google OAuth / Email provider failures.
+- [x] Playwright E2E + `axe-core` check for `SCR-001` and `SCR-011` in both `vi-VN` and `en-US`.
 
 ## 3. `DEV_COMPLETE` Evidence
 
-- **Lane Executed:** `<Fast | Full (T# escalation trigger)>`
-- **Verification Commands & Results:** `<Exact command(s) and observed pass summary>`
-- **Review / Self-Check:** `<Self-check or dual-pass code-reviewer result; zero unresolved Critical>`
-- **Touched Files / Artifacts:** `<Changed paths; .specify/features/<slug>/ path for Full lane only>`
-- **Completed Date:** `<YYYY-MM-DD>`
+- **Lane Executed:** `Full (T3 auth/RBAC/PII, T1 >250 lines/>8 files, T4 public API contract)`
+- **Verification Commands & Results:** `pnpm test` (unit + web 62/62 + contract + PG16 integration 16/16 passed); `pnpm test:e2e` (12/12 Playwright + `@axe-core/playwright` across 3 viewports in `vi-VN` & `en-US` passed); `pnpm i18n:check` (139 keys matched); `pnpm lint`; `pnpm build:web && pnpm typecheck` (all exit 0).
+- **Review / Self-Check:** Independent dual-pass `Code Reviewer` subagent (`APPROVE` after 2 rounds; `0` Critical, `0` High, `0` Medium, `1` accepted Low).
+- **Touched Files / Artifacts:** `.specify/features/landing-consent-and-signin/`, `docs/features/landing-consent-and-signin/README.md`, `packages/contracts/src/{auth,index}.ts`, `apps/api/drizzle/0002_us_auth_01_auth_tables.sql`, `apps/api/src/{domain/auth,infrastructure/auth,http/routes/{auth,me}.ts,infrastructure/logging/logger.ts,server.ts}`, `apps/web/src/{middleware.ts,lib/auth-proxy.ts,app/api/auth/[...nextauth]/route.ts,components/{auth,legal,spaces},app/{privacy,terms,spaces},i18n/messages/*}`, `apps/api/test/{unit,integration}/us-auth-01.*.test.ts`, `apps/web/test/unit/us-auth-01-web.test.tsx`, `apps/web/e2e/auth-and-legal.spec.ts`.
+- **Completed Date:** `2027-01-02`
