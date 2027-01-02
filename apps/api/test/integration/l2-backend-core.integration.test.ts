@@ -132,12 +132,6 @@ function mountTestProbeRoutes(
     sendSuccess(reply, { actorId: request.authUser?.id ?? null }),
   );
 
-  app.post(
-    '/api/v1/me/erasure-cancel',
-    { config: { idempotency: 'optional' } },
-    async (_request, reply) => sendSuccess(reply, { cancelled: true }),
-  );
-
   app.get('/api/v1/admin/metrics', async (_request, reply) => sendSuccess(reply, { kpi: 1 }));
 
   app.post(
@@ -361,6 +355,7 @@ describe('L2 Backend Core integration (PostgreSQL 16 + greenspace_app)', () => {
         cookie: `authjs.session-token=${actors.pendingToken}`,
         origin: ALLOWED_ORIGIN,
         host: ALLOWED_HOST,
+        'idempotency-key': '01941234-5678-7abc-8def-012345678901',
       },
       payload: {},
     });
@@ -453,7 +448,7 @@ describe('L2 Backend Core integration (PostgreSQL 16 + greenspace_app)', () => {
       logger: createApiLogger({ level: 'silent' }),
     });
     rateLimitedApp.post(
-      '/api/v1/me/erasure-request',
+      '/api/v1/me/erasure-rate-probe',
       { config: { rateLimitTier: 'auth_erasure' } },
       async (_request, reply) => sendSuccess(reply, { accepted: true }),
     );
@@ -463,7 +458,7 @@ describe('L2 Backend Core integration (PostgreSQL 16 + greenspace_app)', () => {
       for (let i = 0; i < 10; i += 1) {
         const res = await rateLimitedApp.inject({
           method: 'POST',
-          url: '/api/v1/me/erasure-request',
+          url: '/api/v1/me/erasure-rate-probe',
           headers: {
             cookie: `authjs.session-token=${actors.adminToken}`,
             origin: ALLOWED_ORIGIN,
@@ -476,7 +471,7 @@ describe('L2 Backend Core integration (PostgreSQL 16 + greenspace_app)', () => {
 
       const overflow = await rateLimitedApp.inject({
         method: 'POST',
-        url: '/api/v1/me/erasure-request',
+        url: '/api/v1/me/erasure-rate-probe',
         headers: {
           cookie: `authjs.session-token=${actors.adminToken}`,
           origin: ALLOWED_ORIGIN,

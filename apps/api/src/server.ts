@@ -14,6 +14,7 @@ import {
 } from 'fastify-type-provider-zod';
 import type pg from 'pg';
 import type { Logger } from 'pino';
+import { createAccountErasureService } from './domain/auth/account-erasure-service.js';
 import {
   createDrizzleAuthAdapter,
   type GreenSpaceAuthAdapter,
@@ -21,8 +22,10 @@ import {
 import type { EmailTransportPort, GoogleOAuthPort } from './infrastructure/auth/providers.js';
 import type { DatabaseClient } from './infrastructure/db/client.js';
 import {
+  type AccountErasureRepository,
   type AuditLogRepository,
   type AuthSessionRepository,
+  createDrizzleAccountErasureRepository,
   createDrizzleAuditLogRepository,
   createDrizzleAuthSessionRepository,
   createPgHealthProbe,
@@ -65,6 +68,7 @@ export interface ApiServerRepositories {
   readonly authSessionRepository: AuthSessionRepository;
   readonly auditLogRepository: AuditLogRepository;
   readonly authAdapter?: GreenSpaceAuthAdapter | undefined;
+  readonly accountErasureRepository?: AccountErasureRepository | undefined;
 }
 
 export interface ApiAuthConfigOptions {
@@ -159,6 +163,7 @@ export function createDatabaseRepositories(
     authSessionRepository: createDrizzleAuthSessionRepository(db),
     auditLogRepository: createDrizzleAuditLogRepository(db),
     authAdapter: createDrizzleAuthAdapter({ db, logger }),
+    accountErasureRepository: createDrizzleAccountErasureRepository(db),
   };
 }
 
@@ -237,7 +242,8 @@ function registerTelemetryHooks(app: FastifyInstance, telemetry: TelemetryClient
 }
 
 export function createApiServer(options: CreateApiServerOptions) {
-  const logger: FastifyBaseLogger = options.logger ?? createApiLogger();
+  const apiLogger = options.logger ?? createApiLogger();
+  const logger: FastifyBaseLogger = apiLogger;
   const telemetry = options.telemetry ?? createTelemetry();
   const app = buildBaseFastify(logger);
 
@@ -274,8 +280,22 @@ export function createApiServer(options: CreateApiServerOptions) {
     auditHmacSecret: options.auditHmacSecret,
   });
   registerIdempotencyPlugin(app, options.idempotency);
+  const accountErasureService = options.repositories.accountErasureRepository
+    ? createAccountErasureService({
+        repository: options.repositories.accountErasureRepository,
+        auditHmacSecret: options.auditHmacSecret,
+        logger: apiLogger,
+        now: options.now,
+      })
+    : undefined;
+
   registerHealthRoute(app, { healthProbe: options.repositories.healthProbe });
-  registerMeRoute(app, { authSessionRepository: options.repositories.authSessionRepository });
+  registerMeRoute(app, {
+    authSessionRepository: options.repositories.authSessionRepository,
+    accountErasureService,
+    auditLogRepository: options.repositories.auditLogRepository,
+    auditHmacSecret: options.auditHmacSecret,
+  });
   if (options.repositories.authAdapter) {
     registerAuthRoutes(app, {
       authAdapter: options.repositories.authAdapter,
