@@ -111,6 +111,8 @@ export const config = {
     '/almanac/:path*',
     '/settings',
     '/settings/:path*',
+    '/account',
+    '/account/:path*',
     '/admin',
     '/admin/:path*',
   ],

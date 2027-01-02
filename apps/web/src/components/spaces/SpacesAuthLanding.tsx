@@ -34,7 +34,7 @@ export function SpacesAuthLanding({ onNavigate = defaultNavigate }: SpacesAuthLa
           method: 'GET',
           headers: { accept: 'application/json' },
         });
-        const payload = (await res.json()) as {
+        const payload = (await res.json().catch(() => ({}))) as {
           readonly data?: MeProfile;
           readonly error?: { readonly code?: string; readonly request_id?: string };
         };
@@ -46,8 +46,16 @@ export function SpacesAuthLanding({ onNavigate = defaultNavigate }: SpacesAuthLa
           onNavigate('/');
           return;
         }
+        if (res.status === 403 && payload.error?.code === 'ERR_AUTH_004') {
+          onNavigate('/account/recovery');
+          return;
+        }
         if (!res.ok || !payload.data) {
           setState({ kind: 'error', error: { ...payload, status: res.status } });
+          return;
+        }
+        if (payload.data.status === 'pending_erasure') {
+          onNavigate('/account/recovery');
           return;
         }
         setState({ kind: 'authenticated', profile: payload.data });
@@ -110,7 +118,7 @@ export function SpacesAuthLanding({ onNavigate = defaultNavigate }: SpacesAuthLa
         </div>
       }
     >
-      <div className="mx-auto max-w-2xl space-y-4">
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6 sm:px-6">
         <h1 className="font-display text-[28px] leading-[1.2] font-semibold text-[var(--text-primary)]">
           {t('spaces.landing.title')}
         </h1>
