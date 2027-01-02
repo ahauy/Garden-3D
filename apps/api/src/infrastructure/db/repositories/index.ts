@@ -8,5 +8,6 @@ export {
   createDrizzleAuthSessionRepository,
   type AuthenticatedUser,
   type AuthSessionRepository,
+  type UserProfileRecord,
 } from './auth-session-repository.js';
 export { createPgHealthProbe, type HealthProbePort } from './health-repository.js';

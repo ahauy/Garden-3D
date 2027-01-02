@@ -14,6 +14,11 @@ import {
 } from 'fastify-type-provider-zod';
 import type pg from 'pg';
 import type { Logger } from 'pino';
+import {
+  createDrizzleAuthAdapter,
+  type GreenSpaceAuthAdapter,
+} from './infrastructure/auth/drizzle-adapter.js';
+import type { EmailTransportPort, GoogleOAuthPort } from './infrastructure/auth/providers.js';
 import type { DatabaseClient } from './infrastructure/db/client.js';
 import {
   type AuditLogRepository,
@@ -49,7 +54,9 @@ import {
   type RateLimitPluginOptions,
   registerRateLimitPlugin,
 } from './http/plugins/rate-limit.js';
+import { registerAuthRoutes } from './http/routes/auth.js';
 import { registerHealthRoute } from './http/routes/health.js';
+import { registerMeRoute } from './http/routes/me.js';
 
 const SAFE_REQUEST_ID_PATTERN = /^[A-Za-z0-9._-]{8,128}$/;
 
@@ -57,6 +64,15 @@ export interface ApiServerRepositories {
   readonly healthProbe: HealthProbePort;
   readonly authSessionRepository: AuthSessionRepository;
   readonly auditLogRepository: AuditLogRepository;
+  readonly authAdapter?: GreenSpaceAuthAdapter | undefined;
+}
+
+export interface ApiAuthConfigOptions {
+  readonly publicBaseUrl?: string | undefined;
+  readonly authSecret?: string | undefined;
+  readonly useSecureCookiePrefix?: boolean | undefined;
+  readonly emailTransport?: EmailTransportPort | undefined;
+  readonly googleOAuth?: GoogleOAuthPort | undefined;
 }
 
 export interface CreateApiServerOptions {
@@ -69,6 +85,7 @@ export interface CreateApiServerOptions {
   readonly idempotency?: IdempotencyPluginOptions | undefined;
   readonly now?: (() => Date) | undefined;
   readonly telemetry?: TelemetryClient | undefined;
+  readonly auth?: ApiAuthConfigOptions | undefined;
 }
 
 export type ApiServerInstance = ReturnType<typeof createApiServer>;
@@ -135,11 +152,13 @@ function registerCorsAllowlistHook(
 export function createDatabaseRepositories(
   pool: pg.Pool,
   db: DatabaseClient,
+  logger?: Logger,
 ): ApiServerRepositories {
   return {
     healthProbe: createPgHealthProbe(pool),
     authSessionRepository: createDrizzleAuthSessionRepository(db),
     auditLogRepository: createDrizzleAuditLogRepository(db),
+    authAdapter: createDrizzleAuthAdapter({ db, logger }),
   };
 }
 
@@ -256,6 +275,19 @@ export function createApiServer(options: CreateApiServerOptions) {
   });
   registerIdempotencyPlugin(app, options.idempotency);
   registerHealthRoute(app, { healthProbe: options.repositories.healthProbe });
+  registerMeRoute(app, { authSessionRepository: options.repositories.authSessionRepository });
+  if (options.repositories.authAdapter) {
+    registerAuthRoutes(app, {
+      authAdapter: options.repositories.authAdapter,
+      publicBaseUrl: options.auth?.publicBaseUrl,
+      defaultBaseUrl: options.allowedOrigins[0],
+      authSecret: options.auth?.authSecret,
+      useSecureCookiePrefix: options.auth?.useSecureCookiePrefix,
+      emailTransport: options.auth?.emailTransport,
+      googleOAuth: options.auth?.googleOAuth,
+      now: options.now,
+    });
+  }
 
   return app.withTypeProvider<ZodTypeProvider>();
 }

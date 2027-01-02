@@ -132,10 +132,6 @@ function mountTestProbeRoutes(
     sendSuccess(reply, { actorId: request.authUser?.id ?? null }),
   );
 
-  app.get('/api/v1/me', async (request, reply) =>
-    sendSuccess(reply, { id: request.authUser?.id, status: request.authUser?.status }),
-  );
-
   app.post(
     '/api/v1/me/erasure-cancel',
     { config: { idempotency: 'optional' } },
