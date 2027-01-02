@@ -15,6 +15,13 @@
       "when": 1798703181955,
       "tag": "0001_l1_audit_logs_permissions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798893002200,
+      "tag": "0002_us_auth_01_auth_tables",
+      "breakpoints": true
     }
   ]
 }

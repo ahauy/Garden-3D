@@ -69,6 +69,40 @@ export const authSessions = pgTable(
   (table) => [index('auth_sessions_user_id_idx').on(table.userId)],
 );
 
+export const authAccounts = pgTable(
+  'auth_accounts',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    provider: varchar('provider', { length: 64 }).notNull(),
+    providerAccountId: varchar('provider_account_id', { length: 255 }).notNull(),
+    type: varchar('type', { length: 32 }).notNull().default('oauth'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    unique('auth_accounts_provider_account_uk').on(table.provider, table.providerAccountId),
+    index('auth_accounts_user_id_idx').on(table.userId),
+  ],
+);
+
+export const authVerificationTokens = pgTable(
+  'auth_verification_tokens',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    identifier: varchar('identifier', { length: 254 }).notNull(),
+    tokenHash: text('token_hash').notNull().unique(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    ageGateMode: ageGateModeEnum('age_gate_mode'),
+    guardianConsentAccepted: boolean('guardian_consent_accepted').notNull().default(false),
+    displayName: varchar('display_name', { length: 64 }),
+    locale: localeCodeEnum('locale').notNull().default('vi-VN'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('auth_verification_tokens_identifier_idx').on(table.identifier)],
+);
+
 export const spaceTemplates = pgTable(
   'space_templates',
   {
