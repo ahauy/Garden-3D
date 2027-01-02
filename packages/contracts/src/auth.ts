@@ -79,6 +79,21 @@ export const MeProfileSchema = z
 
 export type MeProfile = z.infer<typeof MeProfileSchema>;
 
+export const UpdateMeRequestSchema = z
+  .object({
+    display_name: DisplayNameSchema.optional(),
+    locale: LocaleCodeSchema.optional(),
+  })
+  .strict()
+  .refine((data) => data.display_name !== undefined || data.locale !== undefined, {
+    message: 'At least one of display_name or locale must be provided.',
+  });
+
+export type UpdateMeRequest = z.infer<typeof UpdateMeRequestSchema>;
+
+export const ErasureActionRequestSchema = z.object({}).strict().optional();
+export type ErasureActionRequest = z.infer<typeof ErasureActionRequestSchema>;
+
 export const AuthProvidersDataSchema = z
   .object({
     email: z.boolean(),
@@ -128,6 +143,7 @@ export const PROTECTED_PAGE_PREFIXES = [
   '/scenarios',
   '/almanac',
   '/settings',
+  '/account',
   '/admin',
 ] as const;
 
