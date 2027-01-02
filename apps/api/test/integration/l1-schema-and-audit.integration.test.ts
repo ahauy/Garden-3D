@@ -1,3 +1,9 @@
+import {
+  createSyntheticAccount,
+  createSyntheticCareScenario,
+  createSyntheticPlantSpecies,
+  createSyntheticSpaceTemplate,
+} from '@greenspace/contracts/test-fixtures';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createAuditPseudonym } from '../../src/infrastructure/audit/index.js';
@@ -56,31 +62,44 @@ async function expectPgErrorCode(
 }
 
 async function seedSpaceAndSpecies(db: DatabaseClient, suffix: string) {
+  const account = createSyntheticAccount({ suffix });
+  const templateFixture = createSyntheticSpaceTemplate({
+    suffix,
+    environmentType: 'mini_rooftop',
+    maxPlantSlots: 8,
+  });
+  const speciesFixture = createSyntheticPlantSpecies({ suffix });
+
   const [user] = await db
     .insert(users)
     .values({
-      email: `learner-${suffix}@example.test`,
-      displayName: `Learner ${suffix}`,
-      ageGateMode: 'self_16_plus',
+      email: account.email,
+      displayName: account.displayName,
+      role: account.role,
+      locale: account.locale,
+      ageGateMode: account.ageGateMode,
+      status: account.status,
     })
     .returning();
   const [template] = await db
     .insert(spaceTemplates)
     .values({
-      slug: `template-${suffix}`,
-      environmentType: 'mini_rooftop',
-      maxPlantSlots: 8,
-      i18nContent: {},
-      microclimateDefaults: {},
+      slug: templateFixture.slug,
+      environmentType: templateFixture.environmentType,
+      maxPlantSlots: templateFixture.maxPlantSlots,
+      i18nContent: templateFixture.i18nContent,
+      microclimateDefaults: templateFixture.microclimateDefaults,
+      status: templateFixture.status,
     })
     .returning();
   const [species] = await db
     .insert(plantSpecies)
     .values({
-      slug: `species-${suffix}`,
-      category: 'leafy',
-      i18nContent: {},
-      careThresholds: {},
+      slug: speciesFixture.slug,
+      category: speciesFixture.category,
+      i18nContent: speciesFixture.i18nContent,
+      careThresholds: speciesFixture.careThresholds,
+      status: speciesFixture.status,
     })
     .returning();
   return { user: user!, template: template!, species: species! };
@@ -135,15 +154,21 @@ async function seedFullUserGraph(db: DatabaseClient) {
     .returning();
   await db.insert(almanacProgress).values({ userId: user.id, almanacEntryId: entry!.id });
   await db.insert(masteryBadges).values({ userId: user.id, badgeCode: 'RESCUE_SPROUT' });
+  const scenarioFixture = createSyntheticCareScenario({
+    suffix: 'tc06',
+    spaceTemplateId: template.id,
+    allowedSpeciesIds: [species.id],
+  });
   const [scenario] = await db
     .insert(careScenarios)
     .values({
-      slug: 'rescue-tc06',
+      slug: scenarioFixture.slug,
       spaceTemplateId: template.id,
-      allowedSpeciesIds: [species.id],
-      initialState: {},
-      winConditions: {},
-      i18nContent: {},
+      allowedSpeciesIds: scenarioFixture.allowedSpeciesIds,
+      initialState: scenarioFixture.initialState,
+      winConditions: scenarioFixture.winConditions,
+      i18nContent: scenarioFixture.i18nContent,
+      status: scenarioFixture.status,
     })
     .returning();
   await db.insert(scenarioAttempts).values({

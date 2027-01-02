@@ -24,15 +24,48 @@ interface NavDefinition {
   readonly id: WorkbenchNavId;
   readonly href: string;
   readonly labelKey: MessageKey;
-  readonly iconGlyph: string;
 }
 
 const WORKBENCH_NAV_ITEMS: readonly NavDefinition[] = Object.freeze([
-  { id: 'spaces', href: '/spaces', labelKey: 'shell.workbench.spaces', iconGlyph: 'S' },
-  { id: 'scenarios', href: '/scenarios', labelKey: 'shell.workbench.scenarios', iconGlyph: 'C' },
-  { id: 'almanac', href: '/almanac', labelKey: 'shell.workbench.almanac', iconGlyph: 'A' },
-  { id: 'settings', href: '/settings', labelKey: 'shell.workbench.settings', iconGlyph: 'P' },
+  { id: 'spaces', href: '/spaces', labelKey: 'shell.workbench.spaces' },
+  { id: 'scenarios', href: '/scenarios', labelKey: 'shell.workbench.scenarios' },
+  { id: 'almanac', href: '/almanac', labelKey: 'shell.workbench.almanac' },
+  { id: 'settings', href: '/settings', labelKey: 'shell.workbench.settings' },
 ]);
+
+function WorkbenchNavIcon({ id }: { readonly id: WorkbenchNavId }) {
+  if (id === 'spaces') {
+    return (
+      <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="8" height="8" rx="1" />
+        <rect x="13" y="3" width="8" height="8" rx="1" />
+        <rect x="3" y="13" width="8" height="8" rx="1" />
+        <rect x="13" y="13" width="8" height="8" rx="1" />
+      </svg>
+    );
+  }
+  if (id === 'scenarios') {
+    return (
+      <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (id === 'almanac') {
+    return (
+      <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" />
+        <path d="M8 7h8M8 11h8" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 const GRAPHICS_LABEL_KEYS: Readonly<Record<ShellGraphicsTier, MessageKey>> = Object.freeze({
   high: 'graphics.high',
@@ -116,8 +149,8 @@ function WorkbenchDesktopRail({ activeNav }: { readonly activeNav?: WorkbenchNav
                   : 'text-[var(--text-primary)]'
               }`}
             >
-              <span aria-hidden="true" className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[var(--border-hairline-color)] bg-[var(--bg-subtle)] font-mono-telemetry text-xs">
-                {item.iconGlyph}
+              <span aria-hidden="true" className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[var(--border-hairline-color)] bg-[var(--bg-subtle)]">
+                <WorkbenchNavIcon id={item.id} />
               </span>
               <span className="hidden truncate xl:inline">{label}</span>
             </Link>
@@ -233,8 +266,8 @@ function WorkbenchMobileNav({ activeNav }: { readonly activeNav?: WorkbenchNavId
                   : 'text-[var(--text-primary)]'
               }`}
             >
-              <span aria-hidden="true" className="font-mono-telemetry text-xs">
-                {item.iconGlyph}
+              <span aria-hidden="true" className="mb-0.5 inline-flex items-center justify-center">
+                <WorkbenchNavIcon id={item.id} />
               </span>
               <span className="max-w-full truncate">{label}</span>
             </Link>

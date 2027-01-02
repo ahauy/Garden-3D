@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "job:purge-erasure": "esbuild src/jobs/purge-erasure.ts --bundle --platform=node --format=esm --external:pg --external:drizzle-orm --external:pino --external:zod --external:fastify --external:fastify-type-provider-zod --outfile=dist/jobs/purge-erasure.mjs && node dist/jobs/purge-erasure.mjs"
   },
   "dependencies": {
     "@greenspace/contracts": "workspace:*",
@@ -18,6 +19,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@auth/core": "^0.41.3",
     "@types/pg": "^8.11.11",
     "drizzle-kit": "^0.30.4"
   }

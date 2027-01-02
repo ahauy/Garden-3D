@@ -4,8 +4,13 @@ const FULL_EMAIL_PATTERN =
   /^([A-Za-z0-9._%+-])([A-Za-z0-9._%+-]*)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
 const INLINE_EMAIL_PATTERN =
   /\b([A-Za-z0-9._%+-])([A-Za-z0-9._%+-]*)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/g;
+const ENCODED_EMAIL_PATTERN =
+  /\b([A-Za-z0-9._%+-])([A-Za-z0-9._%+-]*)%40([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/gi;
 const BEARER_PATTERN = /\bBearer\s+[A-Za-z0-9\-._~+/]+=*/gi;
-const SESSION_COOKIE_PATTERN = /((?:__Secure-)?authjs\.session-token=)[^;\s,]+/gi;
+const SESSION_COOKIE_PATTERN =
+  /((?:(?:__Secure-)?authjs\.session-token|gs_oauth_state)=)[^;\s,]+/gi;
+const SENSITIVE_QUERY_PARAM_PATTERN =
+  /([?&](?:token|code|state|email)=)[^&#\s]*/gi;
 
 const SENSITIVE_KEYS = new Set<string>([
   'sessiontoken',
@@ -43,7 +48,9 @@ export function maskEmail(value: string): string {
 
 export function maskSensitiveString(value: string): string {
   return value
+    .replace(SENSITIVE_QUERY_PARAM_PATTERN, '$1[REDACTED]')
     .replace(INLINE_EMAIL_PATTERN, '$1***@$3')
+    .replace(ENCODED_EMAIL_PATTERN, '$1***%40$3')
     .replace(BEARER_PATTERN, 'Bearer [REDACTED]')
     .replace(SESSION_COOKIE_PATTERN, '$1[REDACTED]');
 }

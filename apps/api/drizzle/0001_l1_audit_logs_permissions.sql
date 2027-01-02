@@ -3,6 +3,8 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'greenspace_app') THEN
     CREATE ROLE greenspace_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
   END IF;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
 END
 $$;--> statement-breakpoint
 GRANT USAGE ON SCHEMA "public" TO greenspace_app;--> statement-breakpoint

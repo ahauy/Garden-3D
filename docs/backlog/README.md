@@ -60,13 +60,13 @@ US-SIM-01 + [ASM-BACKLOG-01] -> US-SIM-03 [!]
 - [x] **L1** — `00-platform-layers/L1-data-core.md` (`depends_on: none`)
 - [x] **L2** — `00-platform-layers/L2-backend-core.md` (`depends_on: L1`)
 - [x] **L3** — `00-platform-layers/L3-frontend-shell.md` (`depends_on: L2`)
-- [ ] **L4** — `00-platform-layers/L4-infra-and-quality.md` (`depends_on: L1, L2, L3`)
+- [x] **L4** — `00-platform-layers/L4-infra-and-quality.md` (`depends_on: L1, L2, L3`)
 
 ### Feature Stories (`epics/EPIC-*/`)
 
-- [ ] **US-SIM-01** — Pure basis-point botanical `sim-engine` core (`epics/EPIC-03-deterministic-sim-engine/US-SIM-01-pure-basis-point-botanical-engine.md`, `depends_on: L1`)
-- [ ] **US-AUTH-01** — Public landing, `/privacy` & `/terms`, Parental Consent Gate & sign-in (`epics/EPIC-01-auth-and-privacy/US-AUTH-01-landing-consent-and-signin.md`, `depends_on: L2, L3`)
-- [ ] **US-AUTH-02** — Profile prefs, 14-day `PendingErasure` recovery & 30-day purge job (`epics/EPIC-01-auth-and-privacy/US-AUTH-02-profile-erasure-recovery-and-purge.md`, `depends_on: US-AUTH-01`)
+- [x] **US-SIM-01** — Pure basis-point botanical `sim-engine` core (`epics/EPIC-03-deterministic-sim-engine/US-SIM-01-pure-basis-point-botanical-engine.md`, `depends_on: L1`)
+- [x] **US-AUTH-01** — Public landing, `/privacy` & `/terms`, Parental Consent Gate & sign-in (`epics/EPIC-01-auth-and-privacy/US-AUTH-01-landing-consent-and-signin.md`, `depends_on: L2, L3`)
+- [x] **US-AUTH-02** — Profile prefs, 14-day `PendingErasure` recovery & 30-day purge job (`epics/EPIC-01-auth-and-privacy/US-AUTH-02-profile-erasure-recovery-and-purge.md`, `depends_on: US-AUTH-01`)
 - [ ] **US-SPC-01** — Create & switch personal sandbox `GrowingSpace`s across 4 environments (`epics/EPIC-02-growing-spaces-hub/US-SPC-01-create-and-switch-sandbox-spaces.md`, `depends_on: US-AUTH-01`)
 - [ ] **US-SPC-02** — Space health/clock summary cards, soft-archive & space reset (`epics/EPIC-02-growing-spaces-hub/US-SPC-02-space-summary-archive-and-reset.md`, `depends_on: US-SPC-01`)
 - [ ] **US-SIM-02** — Session-active clock, Web Worker Fast-Forward & Command-Batch Replay sync (`epics/EPIC-03-deterministic-sim-engine/US-SIM-02-session-clock-fast-forward-and-replay-sync.md`, `depends_on: L2, US-SIM-01, US-SPC-01`)

@@ -33,7 +33,7 @@ describe('PublicEntryShell — SHELL-01 (L3-T02)', () => {
     expect(privacyLink.getAttribute('href')).toBe('/privacy');
     expect(termsLink.getAttribute('href')).toBe('/terms');
 
-    const localeButton = within(header).getByRole('button', { name: 'Chuyển ngôn ngữ' });
+    const localeButton = within(header).getByRole('button', { name: /^Chuyển ngôn ngữ:/ });
     expect(document.documentElement.lang).toBe('vi-VN');
     fireEvent.click(localeButton);
     expect(document.documentElement.lang).toBe('en-US');
@@ -150,7 +150,7 @@ describe('WorkbenchShell — SHELL-02 (L3-T02)', () => {
     );
 
     expect(screen.getByRole('navigation', { name: 'Điều hướng bàn làm việc' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Chuyển ngôn ngữ' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Chuyển ngôn ngữ:/ }));
     expect(screen.getByRole('navigation', { name: 'Workbench navigation' })).toBeTruthy();
   });
 });
@@ -204,7 +204,7 @@ describe('AdminStudioShell — SHELL-03 (L3-T02)', () => {
     expect(screen.queryByRole('complementary')).toBeNull();
     expect(screen.getByText('Quản trị viên')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Chuyển ngôn ngữ' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Chuyển ngôn ngữ:/ }));
     expect(screen.getByText('Admin')).toBeTruthy();
   });
 });
