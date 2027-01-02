@@ -2,7 +2,7 @@
 id: "US-AUTH-02"
 epic: "EPIC-01"
 slug: "profile-erasure-recovery-and-purge"
-status: "todo"
+status: "done"
 effort: "M"
 context_budget: "single-session"
 priority: "P0"
@@ -38,40 +38,40 @@ layers:
 
 ### Acceptance Criteria (`AC-1..4`)
 
-- [ ] **AC-1:** Given an `Active` `Player` on `SCR-007` (`/settings`), when submitting valid `display_name` (`<= 64` sanitized chars) or `locale` (`vi-VN`/`en-US`) via `PATCH /api/v1/me`, then only the caller's `User` record updates (`BR-GLOBAL-002`) without storing device graphics quality in PostgreSQL.
-- [ ] **AC-2:** Given an `Active` `Player`, when confirming account deletion (`POST /api/v1/me/erasure-request` with `Idempotency-Key`), then `User.status` becomes `pending_erasure` with `purge_after_at = now + 14 days`, other active `auth_sessions` are revoked, an HMAC-pseudonymized `AccountErasureLifecycle` `AuditLog` is appended, and gameplay routes return `403 ERR_AUTH_004` redirecting to `SCR-010` (`/account/recovery`).
-- [ ] **AC-3:** Given a `PendingErasure` user signing in before `purge_after_at`, when clicking **Cancel Erasure & Restore Account** (`POST /api/v1/me/erasure-cancel`) on `SCR-010`, then `User.status` returns to `active`, `deletion_requested_at`/`purge_after_at` clear, an `AuditLog` entry is written, and gameplay access resumes.
-- [ ] **AC-4:** Given `PendingErasure` accounts where `now >= purge_after_at` (guaranteed `<= 30` days), when the scheduled purge job runs, then `DELETE FROM users` cascades across sessions, spaces, plants, diagnoses, almanac progress, badges, and scenario attempts while FK-free `audit_logs` (`REVOKE UPDATE, DELETE`) retains its pseudonymized completion event without FK errors.
+- [x] **AC-1:** Given an `Active` `Player` on `SCR-007` (`/settings`), when submitting valid `display_name` (`<= 64` sanitized chars) or `locale` (`vi-VN`/`en-US`) via `PATCH /api/v1/me`, then only the caller's `User` record updates (`BR-GLOBAL-002`) without storing device graphics quality in PostgreSQL.
+- [x] **AC-2:** Given an `Active` `Player`, when confirming account deletion (`POST /api/v1/me/erasure-request` with `Idempotency-Key`), then `User.status` becomes `pending_erasure` with `purge_after_at = now + 14 days`, other active `auth_sessions` are revoked, an HMAC-pseudonymized `AccountErasureLifecycle` `AuditLog` is appended, and gameplay routes return `403 ERR_AUTH_004` redirecting to `SCR-010` (`/account/recovery`).
+- [x] **AC-3:** Given a `PendingErasure` user signing in before `purge_after_at`, when clicking **Cancel Erasure & Restore Account** (`POST /api/v1/me/erasure-cancel`) on `SCR-010`, then `User.status` returns to `active`, `deletion_requested_at`/`purge_after_at` clear, an `AuditLog` entry is written, and gameplay access resumes.
+- [x] **AC-4:** Given `PendingErasure` accounts where `now >= purge_after_at` (guaranteed `<= 30` days), when the scheduled purge job runs, then `DELETE FROM users` cascades across sessions, spaces, plants, diagnoses, almanac progress, badges, and scenario attempts while FK-free `audit_logs` (`REVOKE UPDATE, DELETE`) retains its pseudonymized completion event without FK errors.
 
 ## 2. Tasks by Dependency Layer
 
 ### Layer 1 — Data & Schema
 
-- [ ] Add Drizzle queries for `PendingErasure` transitions, `ON DELETE CASCADE` verification across player-owned tables, and scheduled batch selection (`status = 'pending_erasure' AND purge_after_at <= now()`).
+- [x] Add Drizzle queries for `PendingErasure` transitions, `ON DELETE CASCADE` verification across player-owned tables, and scheduled batch selection (`status = 'pending_erasure' AND purge_after_at <= now()`).
 
 ### Layer 2 — Domain Logic & Business Rules
 
-- [ ] Implement `AccountErasureService` enforcing 14-day grace window transitions, session revocation, and write-time HMAC `AuditLog` recording (`BR-GLOBAL-009`, `BR-GLOBAL-010`).
-- [ ] Implement idempotent scheduled purge runner guaranteeing `<= 30-day` completion.
+- [x] Implement `AccountErasureService` enforcing 14-day grace window transitions, session revocation, and write-time HMAC `AuditLog` recording (`BR-GLOBAL-009`, `BR-GLOBAL-010`).
+- [x] Implement idempotent scheduled purge runner guaranteeing `<= 30-day` completion.
 
 ### Layer 3 — API & Integration Contracts
 
-- [ ] Implement `PATCH /api/v1/me`, `POST /api/v1/me/erasure-request`, and `POST /api/v1/me/erasure-cancel` (`Idempotency-Key`, `10 req/min` rate limit, CSRF check).
+- [x] Implement `PATCH /api/v1/me`, `POST /api/v1/me/erasure-request`, and `POST /api/v1/me/erasure-cancel` (`Idempotency-Key`, `10 req/min` rate limit, CSRF check).
 
 ### Layer 4 — UI & 4 UX States
 
-- [ ] Build `SCR-007` (`/settings`) in `SHELL-02` for `display_name`, `locale`, `localStorage` graphics selector preview, and two-step erasure confirmation dialog with focus trapping.
-- [ ] Build `SCR-010` (`/account/recovery`) in `SHELL-01` displaying scheduled `purge_after_at` countdown, restore CTA, and sign-out button across all 4 UX states.
+- [x] Build `SCR-007` (`/settings`) in `SHELL-02` for `display_name`, `locale`, `localStorage` graphics selector preview, and two-step erasure confirmation dialog with focus trapping.
+- [x] Build `SCR-010` (`/account/recovery`) in `SHELL-01` displaying scheduled `purge_after_at` countdown, restore CTA, and sign-out button across all 4 UX states.
 
 ### Layer 5 — Verification
 
-- [ ] Integration tests verifying `ERR_AUTH_004` lock, 14-day cancel recovery, and `DELETE FROM users` succeeding against a non-superuser DB role where `UPDATE, DELETE` on `audit_logs` are revoked.
-- [ ] Playwright E2E + `axe-core` flow covering erasure request -> `SCR-010` intercept -> restore account.
+- [x] Integration tests verifying `ERR_AUTH_004` lock, 14-day cancel recovery, and `DELETE FROM users` succeeding against a non-superuser DB role where `UPDATE, DELETE` on `audit_logs` are revoked.
+- [x] Playwright E2E + `axe-core` flow covering erasure request -> `SCR-010` intercept -> restore account.
 
 ## 3. `DEV_COMPLETE` Evidence
 
-- **Lane Executed:** `<Fast | Full (T# escalation trigger)>`
-- **Verification Commands & Results:** `<Exact command(s) and observed pass summary>`
-- **Review / Self-Check:** `<Self-check or dual-pass code-reviewer result; zero unresolved Critical>`
-- **Touched Files / Artifacts:** `<Changed paths; .specify/features/<slug>/ path for Full lane only>`
-- **Completed Date:** `<YYYY-MM-DD>`
+- **Lane Executed:** `Full (T3 auth/PII/erasure, T1 >250 lines/>8 files, T4 public API contracts)`
+- **Verification Commands & Results:** `pnpm test` (unit + web 66/66 + contract + PG16 integration 19/19 passed including restricted `greenspace_app` cascade purge); `pnpm test:e2e` (15/15 Playwright + `@axe-core/playwright` across 3 viewports passed); `pnpm i18n:check` (178 keys matched); `pnpm lint`; `pnpm build:web && pnpm typecheck`; `job:purge-erasure` CLI boot verified.
+- **Review / Self-Check:** Independent dual-pass `Code Reviewer` subagent (`APPROVE` after 2 rounds; `0` Critical, `0` High, `0` Medium).
+- **Touched Files / Artifacts:** `.specify/features/profile-erasure-recovery-and-purge/`, `docs/features/profile-erasure-recovery-and-purge/README.md`, `packages/contracts/src/{auth,index}.ts`, `apps/api/src/{domain/auth/account-erasure-service.ts,infrastructure/db/repositories/account-erasure-repository.ts,jobs/purge-erasure.ts,http/routes/me.ts,server.ts}`, `apps/web/src/{middleware.ts,lib/idempotency.ts,components/{settings,recovery,spaces,shells/WorkbenchShell.tsx},app/{settings,account/recovery},i18n/messages/*}`, `apps/api/test/{unit,integration}/us-auth-02.*.test.ts`, `apps/web/test/unit/us-auth-02-web.test.tsx`, `apps/web/e2e/settings-and-recovery.spec.ts`.
+- **Completed Date:** `2027-01-02`
